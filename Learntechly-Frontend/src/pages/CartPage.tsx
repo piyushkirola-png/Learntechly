@@ -106,7 +106,7 @@ export default function CartPage() {
           key: created.key,
           amount: created.amount,
           currency: created.currency,
-          name: "ElearnHub",
+          name: "Learntechly",
           description: `Order ${created.orderCode}`,
           order_id: created.razorpayOrderId,
           prefill: created.prefill,

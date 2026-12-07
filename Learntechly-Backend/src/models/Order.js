@@ -34,13 +34,13 @@ const Order = {
          LEFT JOIN order_items oi ON oi.order_id = o.id
         WHERE o.id = ?
         GROUP BY o.id`,
-      [id]
+      [id],
     );
     if (!rows.length) return null;
     const order = Order._row(rows[0]);
     const [items] = await db.query(
       "SELECT * FROM order_items WHERE order_id = ?",
-      [id]
+      [id],
     );
     order.items = items.map((i) => ({
       id: i.id,
@@ -70,7 +70,7 @@ const Order = {
       razorpayPaymentId = null,
       razorpaySignature = null,
     },
-    conn = null
+    conn = null,
   ) {
     const runner = conn || db;
     const code = generateOrderCode();
@@ -93,7 +93,7 @@ const Order = {
         razorpayOrderId,
         razorpayPaymentId,
         razorpaySignature,
-      ]
+      ],
     );
 
     const orderId = res.insertId;
@@ -101,7 +101,7 @@ const Order = {
     for (const item of items) {
       await runner.query(
         `INSERT INTO order_items (order_id, course_id, title, price) VALUES (?, ?, ?, ?)`,
-        [orderId, item.courseId, item.title, item.price]
+        [orderId, item.courseId, item.title, item.price],
       );
     }
 
@@ -118,7 +118,7 @@ const Order = {
   async findByIdForUser(orderId, userId) {
     const [rows] = await db.query(
       `SELECT * FROM orders WHERE id = ? AND user_id = ? LIMIT 1`,
-      [orderId, userId]
+      [orderId, userId],
     );
     return rows[0] || null;
   },
@@ -133,7 +133,7 @@ const Order = {
       razorpaySignature,
       paymentMethod = "razorpay",
     },
-    conn
+    conn,
   ) {
     const runner = conn || db;
     await runner.query(
@@ -150,7 +150,7 @@ const Order = {
         razorpayPaymentId,
         razorpaySignature,
         orderId,
-      ]
+      ],
     );
   },
 

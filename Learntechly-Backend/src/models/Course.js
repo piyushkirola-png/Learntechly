@@ -2,7 +2,9 @@ const pool = require("../config/db");
 
 const Course = {
   async countLive() {
-    const [rows] = await pool.execute("SELECT COUNT(*) AS n FROM courses WHERE status = 'live'");
+    const [rows] = await pool.execute(
+      "SELECT COUNT(*) AS n FROM courses WHERE status = 'live'",
+    );
     return Number(rows[0].n);
   },
 
@@ -19,9 +21,13 @@ const Course = {
         GROUP BY c.id, c.title
         ORDER BY n DESC, c.created_at DESC
         LIMIT ?`,
-      [limit]
+      [limit],
     );
-    return rows.map((r) => ({ id: r.id, title: r.title, enrollments: Number(r.n) }));
+    return rows.map((r) => ({
+      id: r.id,
+      title: r.title,
+      enrollments: Number(r.n),
+    }));
   },
 };
 

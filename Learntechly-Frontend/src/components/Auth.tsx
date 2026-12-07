@@ -247,7 +247,7 @@ export function AuthModal() {
             <p className="text-center text-[0.64rem] text-muted">
               {mode === "signin" ? (
                 <>
-                  New to Elearn Hub?{" "}
+                  New to Learntechly?{" "}
                   <button type="button" onClick={() => { setMode("signup"); setAuthMode("signup"); }} className="font-semibold text-ink underline underline-offset-2">
                     Register free
                   </button>

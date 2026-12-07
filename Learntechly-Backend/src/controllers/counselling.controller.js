@@ -20,7 +20,9 @@ exports.createBooking = asyncHandler(async (req, res) => {
   });
   return res
     .status(201)
-    .json(new ApiResponse(201, result, "Booking created — please complete payment"));
+    .json(
+      new ApiResponse(201, result, "Booking created — please complete payment"),
+    );
 });
 
 exports.verifyPrePayment = asyncHandler(async (req, res) => {
@@ -40,7 +42,13 @@ exports.createPostPaymentOrder = asyncHandler(async (req, res) => {
     userId: req.user.id,
   });
   return res.json(
-    new ApiResponse(200, result, result.alreadyCompleted ? "Already completed" : "Post-payment order created")
+    new ApiResponse(
+      200,
+      result,
+      result.alreadyCompleted
+        ? "Already completed"
+        : "Post-payment order created",
+    ),
   );
 });
 

@@ -8,7 +8,10 @@ const listWishlist = asyncHandler(async (req, res) => {
 });
 
 const toggleWishlist = asyncHandler(async (req, res) => {
-  const result = await wishlistService.toggleWishlist(req.user.id, Number(req.body.courseId));
+  const result = await wishlistService.toggleWishlist(
+    req.user.id,
+    Number(req.body.courseId),
+  );
   res.status(200).json(new ApiResponse(200, result, "Wishlist updated"));
 });
 

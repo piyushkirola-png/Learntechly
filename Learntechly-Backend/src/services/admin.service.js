@@ -11,7 +11,7 @@ const adminService = {
       `SELECT COALESCE(SUM(total), 0) AS revenue, COUNT(*) AS paidOrders
        FROM orders 
        WHERE status = 'paid' AND created_at BETWEEN ? AND ?`,
-      [startDate, endDate]
+      [startDate, endDate],
     );
 
     // 2. Active learners (users with at least 1 enrollment in this period)
@@ -19,7 +19,7 @@ const adminService = {
       `SELECT COUNT(DISTINCT user_id) AS activeLearners 
        FROM enrollments 
        WHERE created_at BETWEEN ? AND ?`,
-      [startDate, endDate]
+      [startDate, endDate],
     );
 
     // 3. Revenue trend for the last 7 days (always last 7 days for the chart)
@@ -32,7 +32,7 @@ const adminService = {
        WHERE status = 'paid' AND created_at BETWEEN ? AND ?
        GROUP BY DATE(created_at)
        ORDER BY date ASC`,
-      [trendStart, trendEnd]
+      [trendStart, trendEnd],
     );
 
     // 4. Fill missing days for the chart
@@ -41,7 +41,9 @@ const adminService = {
       const d = new Date();
       d.setDate(d.getDate() - i);
       const key = d.toISOString().slice(0, 10);
-      const found = revenueTrendRows.find((r) => new Date(r.date).toISOString().slice(0, 10) === key);
+      const found = revenueTrendRows.find(
+        (r) => new Date(r.date).toISOString().slice(0, 10) === key,
+      );
       filledTrend.push({ date: key, amount: found ? Number(found.amount) : 0 });
     }
 
@@ -64,11 +66,11 @@ const adminService = {
   async listOrders({ page, limit, startDate, endDate }) {
     const offset = (page - 1) * limit;
     const params = [startDate, endDate];
-    
+
     // Get total count
     const [countRows] = await db.query(
       `SELECT COUNT(*) AS total FROM orders WHERE created_at BETWEEN ? AND ?`,
-      [startDate, endDate]
+      [startDate, endDate],
     );
     const total = countRows[0].total;
 
@@ -81,12 +83,11 @@ const adminService = {
        WHERE o.created_at BETWEEN ? AND ?
        ORDER BY o.created_at DESC
        LIMIT ? OFFSET ?`,
-      [...params, Number(limit), Number(offset)]
+      [...params, Number(limit), Number(offset)],
     );
 
     return { orders: rows, total, page, limit };
-  }
+  },
 };
 
 module.exports = adminService;
-

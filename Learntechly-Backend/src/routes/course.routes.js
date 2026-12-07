@@ -29,9 +29,18 @@ router.post(
   authorize("admin"),
   upload.single("image"),
   (req, res) => {
-    if (!req.file) return res.status(400).json({ success: false, message: "No file" });
-    res.status(200).json(new ApiResponse(200, { imageUrl: publicUrl(req.file.filename) }, "Uploaded"));
-  }
+    if (!req.file)
+      return res.status(400).json({ success: false, message: "No file" });
+    res
+      .status(200)
+      .json(
+        new ApiResponse(
+          200,
+          { imageUrl: publicUrl(req.file.filename) },
+          "Uploaded",
+        ),
+      );
+  },
 );
 
 router.post("/", auth, authorize("admin"), createCourse);

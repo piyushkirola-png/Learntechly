@@ -5,10 +5,10 @@ import { useShop } from "@/lib/store";
 import { faqs } from "@/lib/data";
 
 const channels = [
-  { icon: "mail", label: "Email us", value: "hello@elearnhub.in", helper: "Replies in under 4 working hours", href: "mailto:hello@elearnhub.in" },
+  { icon: "mail", label: "Email us", value: "hello@learntechly.in", helper: "Replies in under 4 working hours", href: "mailto:hello@learntechly.in" },
   { icon: "whatsapp", label: "WhatsApp", value: "+91 80 4718 2200", helper: "Mon–Sat, 9:00–19:00 IST", href: "https://wa.me/918047182200" },
   { icon: "phone", label: "Learner support", value: "+91 80 4718 2200", helper: "For billing, access and refunds", href: "tel:+918047182200" },
-  { icon: "users", label: "Teams & enterprise", value: "teams@elearnhub.in", helper: "Onboarding within one working day", href: "mailto:teams@elearnhub.in" },
+  { icon: "users", label: "Teams & enterprise", value: "teams@learntechly.in", helper: "Onboarding within one working day", href: "mailto:teams@learntechly.in" },
 ];
 
 const topics = ["Course advice", "Billing or invoice", "Access or refund", "Teams & enterprise", "Partnerships", "Something else"];
@@ -93,7 +93,7 @@ export default function Contact() {
             <div className="relative overflow-hidden rounded-2xl border border-line">
               <img
                 src="https://images.pexels.com/photos/7433837/pexels-photo-7433837.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=420&w=800"
-                alt="The Elearn Hub learner support team"
+                alt="The Learntechly learner support team"
                 className="h-[170px] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-plum/90 via-plum/60 to-transparent" />
@@ -181,7 +181,7 @@ export default function Contact() {
                     </div>
                     <label className="flex cursor-pointer items-start gap-2 text-[0.7rem] leading-relaxed text-muted">
                       <input type="checkbox" checked={form.consent} onChange={(e) => set({ consent: e.target.checked })} className="mt-0.5 h-3.5 w-3.5 accent-ink" required />
-                      <span>I agree to Elearn Hub storing these details to respond, as described in the{" "}
+                      <span>I agree to Learntechly storing these details to respond, as described in the{" "}
                         <a href="#/legal/privacy" className="font-medium text-ink underline underline-offset-2">Privacy Policy</a>.
                       </span>
                     </label>

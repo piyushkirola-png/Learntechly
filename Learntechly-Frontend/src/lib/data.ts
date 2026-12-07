@@ -1316,7 +1316,7 @@ export const reviews: Review[] = [
 
 export const testimonials = [
   {
-    quote: "Elearn Hub is the first platform where the AI mentor knew my actual gaps. It routed me from support into a platform engineering role in five months.",
+    quote: "Learntechly is the first platform where the AI mentor knew my actual gaps. It routed me from support into a platform engineering role in five months.",
     name: "Priya Menon",
     role: "DevOps Engineer · Bengaluru",
     avatar: reviews[0].avatar,

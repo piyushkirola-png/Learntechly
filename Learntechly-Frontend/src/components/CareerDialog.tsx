@@ -14,7 +14,7 @@ export default function CareerDialog() {
       id: 1,
       role: "assistant",
       paras: [
-        "Hi — I'm Nova, your AI career mentor at Elearn Hub.",
+        "Hi — I'm Nova, your AI career mentor at Learntechly.",
         "Tell me your current situation, the role you want, and how many hours a week you can study. I'll map a realistic route with the exact courses and projects to take.",
       ],
     },

@@ -19,13 +19,13 @@ router.post("/book", validate(createBookingSchema), controller.createBooking);
 router.post(
   "/:id/verify-pre",
   validate(verifyCounsellingPaymentSchema),
-  controller.verifyPrePayment
+  controller.verifyPrePayment,
 );
 router.post("/:id/pay-post", controller.createPostPaymentOrder);
 router.post(
   "/:id/verify-post",
   validate(verifyCounsellingPaymentSchema),
-  controller.verifyPostPayment
+  controller.verifyPostPayment,
 );
 
 module.exports = router;

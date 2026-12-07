@@ -70,8 +70,8 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
         prefill: { name, email, contact: phone },
         notes: rzpOrder.notes,
       },
-      "Razorpay order created"
-    )
+      "Razorpay order created",
+    ),
   );
 });
 
@@ -81,21 +81,35 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
  * Verifies signature, then marks order paid + enrolls + clears cart atomically.
  */
 const verifyRazorpayPayment = asyncHandler(async (req, res) => {
-  const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+  const {
+    orderId,
+    razorpay_order_id,
+    razorpay_payment_id,
+    razorpay_signature,
+  } = req.body;
   const userId = req.user.id;
 
   // 1. Load the order
   const order = await Order.findByIdForUser(orderId, userId);
   if (!order) throw new ApiError(404, "Order not found");
   if (order.status === "paid") {
-    return res.status(200).json(
-      new ApiResponse(200, { orderId: order.id, status: "paid", alreadyPaid: true }, "Already paid")
-    );
+    return res
+      .status(200)
+      .json(
+        new ApiResponse(
+          200,
+          { orderId: order.id, status: "paid", alreadyPaid: true },
+          "Already paid",
+        ),
+      );
   }
   if (order.status !== "pending") {
     throw new ApiError(400, `Order is not payable (status: ${order.status})`);
   }
-  if (order.razorpay_order_id && order.razorpay_order_id !== razorpay_order_id) {
+  if (
+    order.razorpay_order_id &&
+    order.razorpay_order_id !== razorpay_order_id
+  ) {
     throw new ApiError(400, "Razorpay order mismatch");
   }
 
@@ -122,18 +136,18 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
         razorpaySignature: razorpay_signature,
         paymentMethod: "razorpay",
       },
-      conn
+      conn,
     );
 
     // Create enrollments for each order item (idempotent)
     const [items] = await conn.query(
       "SELECT course_id FROM order_items WHERE order_id = ?",
-      [order.id]
+      [order.id],
     );
     for (const it of items) {
       await conn.query(
         `INSERT IGNORE INTO enrollments (user_id, course_id) VALUES (?, ?)`,
-        [userId, it.course_id]
+        [userId, it.course_id],
       );
     }
 
@@ -157,8 +171,8 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
         status: "paid",
         total: Number(order.total),
       },
-      "Payment verified"
-    )
+      "Payment verified",
+    ),
   );
 });
 

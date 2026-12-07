@@ -3,7 +3,7 @@ const pool = require("../config/db");
 const User = {
   async countActive() {
     const [rows] = await pool.execute(
-      "SELECT COUNT(*) AS n FROM users WHERE role = 'user' AND is_active = 1"
+      "SELECT COUNT(*) AS n FROM users WHERE role = 'user' AND is_active = 1",
     );
     return Number(rows[0].n);
   },
@@ -15,13 +15,15 @@ const User = {
         WHERE role = 'user' AND created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
         GROUP BY DATE(created_at)
         ORDER BY d ASC`,
-      [days]
+      [days],
     );
     return rows.map((r) => ({ date: String(r.d), count: Number(r.n) }));
   },
 
   async countAll() {
-    const [rows] = await pool.execute("SELECT COUNT(*) AS n FROM users WHERE role = 'user'");
+    const [rows] = await pool.execute(
+      "SELECT COUNT(*) AS n FROM users WHERE role = 'user'",
+    );
     return Number(rows[0].n);
   },
 };

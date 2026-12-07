@@ -12,7 +12,7 @@ const Enrollment = {
          LEFT JOIN categories cat ON cat.id = c.category_id
         WHERE e.user_id = ?
         ORDER BY e.last_accessed_at DESC, e.updated_at DESC`,
-      [userId]
+      [userId],
     );
     return rows.map(Enrollment._row);
   },
@@ -27,7 +27,7 @@ const Enrollment = {
          JOIN courses c ON c.id = e.course_id
          LEFT JOIN categories cat ON cat.id = c.category_id
         WHERE e.user_id = ? AND e.course_id = ?`,
-      [userId, courseId]
+      [userId, courseId],
     );
     return rows.length ? Enrollment._row(rows[0]) : null;
   },
@@ -36,7 +36,7 @@ const Enrollment = {
     const [res] = await db.query(
       `INSERT INTO enrollments (user_id, course_id, progress, last_accessed_at)
        VALUES (?, ?, 0, NOW())`,
-      [userId, courseId]
+      [userId, courseId],
     );
     return Enrollment.findOne(userId, courseId) || { id: res.insertId };
   },
@@ -47,7 +47,8 @@ const Enrollment = {
     if (progress !== undefined) {
       fields.push("progress = ?");
       values.push(Math.max(0, Math.min(100, Number(progress))));
-      if (Number(progress) >= 100) fields.push("completed_at = COALESCE(completed_at, NOW())");
+      if (Number(progress) >= 100)
+        fields.push("completed_at = COALESCE(completed_at, NOW())");
     }
     if (lastLesson !== undefined) {
       fields.push("last_lesson = ?");
@@ -57,7 +58,7 @@ const Enrollment = {
     values.push(userId, courseId);
     await db.query(
       `UPDATE enrollments SET ${fields.join(", ")} WHERE user_id = ? AND course_id = ?`,
-      values
+      values,
     );
     return Enrollment.findOne(userId, courseId);
   },
@@ -69,7 +70,7 @@ const Enrollment = {
          SUM(CASE WHEN progress >= 100 THEN 1 ELSE 0 END)     AS completed,
          COALESCE(SUM(progress), 0)                           AS progress_sum
        FROM enrollments WHERE user_id = ?`,
-      [userId]
+      [userId],
     );
     return rows[0] || { total: 0, completed: 0, progress_sum: 0 };
   },

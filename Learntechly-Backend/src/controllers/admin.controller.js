@@ -31,6 +31,11 @@ exports.getOrders = asyncHandler(async (req, res) => {
   const limit = Math.max(1, parseInt(req.query.limit) || 10);
   const { startDate, endDate } = parseDateRange(req.query);
 
-  const data = await adminService.listOrders({ page, limit, startDate, endDate });
+  const data = await adminService.listOrders({
+    page,
+    limit,
+    startDate,
+    endDate,
+  });
   return res.json(new ApiResponse(200, data, "Admin orders fetched"));
 });

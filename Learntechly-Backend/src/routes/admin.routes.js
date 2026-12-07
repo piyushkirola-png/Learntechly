@@ -2,7 +2,7 @@ const express = require("express");
 const controller = require("../controllers/admin.controller");
 const auth = require("../middlewares/auth.middleware");
 const authorize = require("../middlewares/role.middleware");
-const counsellingAdminRoutes = require("./counselling.admin.routes"); 
+const counsellingAdminRoutes = require("./counselling.admin.routes");
 
 const router = express.Router();
 

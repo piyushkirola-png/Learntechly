@@ -17,7 +17,7 @@ export default function About() {
         crumbs={[{ label: "About us" }]}
         eyebrow="Our story"
         title={<>We build careers, <span className="italic-accent text-plum">not just courses.</span></>}
-        copy="Elearn Hub started in 2022 with a simple frustration: talented people were being locked out of good roles by learning that stopped at theory. We built the school we wished existed."
+        copy="Learntechly started in 2022 with a simple frustration: talented people were being locked out of good roles by learning that stopped at theory. We built the school we wished existed."
         aside={
           <div className="relative hidden w-[268px] lg:block">
             <div className="absolute -inset-2 rotate-2 rounded-2xl bg-lime/50" />
@@ -43,7 +43,7 @@ export default function About() {
             <div className="relative">
               <img
                 src="https://images.pexels.com/photos/7433837/pexels-photo-7433837.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=1000"
-                alt="The Elearn Hub team reviewing learner outcomes"
+                alt="The Learntechly team reviewing learner outcomes"
                 className="h-[300px] w-full rounded-2xl border border-line object-cover md:h-[380px]"
               />
               <div className="absolute -bottom-6 right-4 max-w-[220px] rounded-2xl border border-line bg-plum p-4 text-white shadow-xl">
@@ -65,7 +65,7 @@ export default function About() {
                 from shipping real work.
               </p>
               <p>
-                So we built Elearn Hub around projects, practitioners and a mentor that remembers your context. We kept
+                So we built Learntechly around projects, practitioners and a mentor that remembers your context. We kept
                 prices honest, made refunds uncomplicated and wrote courses for the job — not the algorithm.
               </p>
               <p>

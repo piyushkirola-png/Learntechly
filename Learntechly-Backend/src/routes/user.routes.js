@@ -1,7 +1,10 @@
 const express = require("express");
 const auth = require("../middlewares/auth.middleware");
 const authorize = require("../middlewares/role.middleware");
-const { listUsers, updateUserStatus } = require("../controllers/user.controller");
+const {
+  listUsers,
+  updateUserStatus,
+} = require("../controllers/user.controller");
 
 const router = express.Router();
 

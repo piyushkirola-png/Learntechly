@@ -23,7 +23,10 @@ async function listCourses({ includeAll = false, categoryId, search } = {}) {
   const where = [];
   const params = [];
   if (!includeAll) where.push("c.status = 'live'");
-  if (categoryId) { where.push("c.category_id = ?"); params.push(Number(categoryId)); }
+  if (categoryId) {
+    where.push("c.category_id = ?");
+    params.push(Number(categoryId));
+  }
   if (search && search.trim()) {
     where.push("(c.title LIKE ? OR c.short_description LIKE ?)");
     const like = `%${search.trim()}%`;
@@ -37,7 +40,7 @@ async function listCourses({ includeAll = false, categoryId, search } = {}) {
      JOIN categories cat ON cat.id = c.category_id
      ${whereSql}
      ORDER BY c.created_at DESC`,
-    params
+    params,
   );
   return rows.map(publicCourse);
 }
@@ -48,7 +51,7 @@ async function getCourse(id) {
      FROM courses c
      JOIN categories cat ON cat.id = c.category_id
      WHERE c.id = ? LIMIT 1`,
-    [id]
+    [id],
   );
   if (!rows[0]) throw new ApiError(404, "Course not found");
   return publicCourse(rows[0]);
@@ -56,16 +59,30 @@ async function getCourse(id) {
 
 async function createCourse(body) {
   const {
-    title, shortDescription, description, objectives, categoryId,
-    originalPrice, discountPrice, status, imageUrl, offerText, courseLength,
+    title,
+    shortDescription,
+    description,
+    objectives,
+    categoryId,
+    originalPrice,
+    discountPrice,
+    status,
+    imageUrl,
+    offerText,
+    courseLength,
   } = body;
   if (!title || !title.trim()) throw new ApiError(400, "Title is required");
   if (!categoryId) throw new ApiError(400, "Category is required");
 
-  const [cat] = await pool.execute("SELECT id FROM categories WHERE id = ? LIMIT 1", [categoryId]);
+  const [cat] = await pool.execute(
+    "SELECT id FROM categories WHERE id = ? LIMIT 1",
+    [categoryId],
+  );
   if (!cat[0]) throw new ApiError(400, "Category does not exist");
 
-  const validStatus = ["draft", "live", "paused"].includes(status) ? status : "draft";
+  const validStatus = ["draft", "live", "paused"].includes(status)
+    ? status
+    : "draft";
 
   const [result] = await pool.execute(
     `INSERT INTO courses
@@ -83,7 +100,7 @@ async function createCourse(body) {
       imageUrl || null,
       offerText || null,
       courseLength || null,
-    ]
+    ],
   );
   return getCourse(result.insertId);
 }
@@ -113,7 +130,10 @@ async function updateCourse(id, patch) {
   }
   if (!fields.length) throw new ApiError(400, "Nothing to update");
   params.push(id);
-  await pool.execute(`UPDATE courses SET ${fields.join(", ")} WHERE id = ?`, params);
+  await pool.execute(
+    `UPDATE courses SET ${fields.join(", ")} WHERE id = ?`,
+    params,
+  );
   return getCourse(id);
 }
 
@@ -122,4 +142,10 @@ async function deleteCourse(id) {
   if (!result.affectedRows) throw new ApiError(404, "Course not found");
 }
 
-module.exports = { listCourses, getCourse, createCourse, updateCourse, deleteCourse };
+module.exports = {
+  listCourses,
+  getCourse,
+  createCourse,
+  updateCourse,
+  deleteCourse,
+};

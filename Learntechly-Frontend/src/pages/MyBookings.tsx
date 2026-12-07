@@ -34,7 +34,7 @@ export default function MyBookings() {
       const payment = res.payment!;
       const rzp = new (window as any).Razorpay({
         key: payment.razorpayKey, amount: Math.round(payment.amount * 100), currency: "INR",
-        name: "ElearnHub Counselling", description: `Remaining payment — ${booking.durationMinutes} min`,
+        name: "Learntechly Counselling", description: `Remaining payment — ${booking.durationMinutes} min`,
         order_id: payment.razorpayOrderId, prefill: payment.prefill, notes: payment.notes, theme: { color: "#111827" },
         handler: async (response: any) => {
           try {

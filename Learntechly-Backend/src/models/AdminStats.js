@@ -4,7 +4,7 @@ const AdminStats = {
   async revenueTotals() {
     const [rows] = await pool.execute(
       `SELECT COALESCE(SUM(total),0) AS revenue, COUNT(*) AS paid_orders
-         FROM orders WHERE status = 'paid'`
+         FROM orders WHERE status = 'paid'`,
     );
     return {
       revenue: Number(rows[0].revenue),
@@ -19,7 +19,7 @@ const AdminStats = {
         WHERE status = 'paid' AND created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
         GROUP BY DATE(created_at)
         ORDER BY d ASC`,
-      [days]
+      [days],
     );
     return rows.map((r) => ({ date: String(r.d), amount: Number(r.amount) }));
   },
@@ -38,7 +38,7 @@ const AdminStats = {
          JOIN courses c ON c.id = e.course_id
         ORDER BY e.created_at DESC
         LIMIT ?`,
-      [limit]
+      [limit],
     );
     return rows.map((r) => ({
       userName: r.user_name,

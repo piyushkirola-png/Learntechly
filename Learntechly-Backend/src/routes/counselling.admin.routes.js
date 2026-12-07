@@ -2,13 +2,20 @@ const express = require("express");
 const validate = require("../middlewares/validate.middleware");
 const controller = require("../controllers/counselling.admin.controller");
 const upload = require("../middlewares/upload.middleware");
-const { updatePlanSchema, listBookingsQuerySchema } = require("../validators/counselling.validator");
+const {
+  updatePlanSchema,
+  listBookingsQuerySchema,
+} = require("../validators/counselling.validator");
 
 const router = express.Router();
 
 /* Plans */
 router.get("/plans", controller.getPlans);
-router.put("/plans/:duration", validate(updatePlanSchema), controller.updatePlan);
+router.put(
+  "/plans/:duration",
+  validate(updatePlanSchema),
+  controller.updatePlan,
+);
 router.delete("/plans/:id", controller.deletePlan);
 
 /* Questions */
@@ -23,7 +30,11 @@ router.put("/options/:id", upload.single("image"), controller.updateOption);
 router.delete("/options/:id", controller.deleteOption);
 
 /* Bookings */
-router.get("/bookings", validate(listBookingsQuerySchema), controller.listBookings);
+router.get(
+  "/bookings",
+  validate(listBookingsQuerySchema),
+  controller.listBookings,
+);
 router.get("/stats", controller.stats);
 
 module.exports = router;

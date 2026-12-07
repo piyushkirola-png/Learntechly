@@ -6,7 +6,7 @@ const Path = {
       `SELECT p.*, c.name AS category_name
          FROM paths p
          LEFT JOIN categories c ON c.id = p.category_id
-        ORDER BY p.created_at DESC`
+        ORDER BY p.created_at DESC`,
     );
     return rows.map(Path._row);
   },
@@ -17,7 +17,7 @@ const Path = {
          FROM paths p
          LEFT JOIN categories c ON c.id = p.category_id
         WHERE p.id = ?`,
-      [id]
+      [id],
     );
     return rows.length ? Path._row(rows[0]) : null;
   },
@@ -37,7 +37,7 @@ const Path = {
         data.outcomes || null,
         data.steps || null,
         data.categoryId || null,
-      ]
+      ],
     );
     return Path.findById(res.insertId);
   },
@@ -68,7 +68,10 @@ const Path = {
     if (!fields.length) return Path.findById(id);
 
     values.push(id);
-    await db.query(`UPDATE paths SET ${fields.join(", ")} WHERE id = ?`, values);
+    await db.query(
+      `UPDATE paths SET ${fields.join(", ")} WHERE id = ?`,
+      values,
+    );
     return Path.findById(id);
   },
 
@@ -85,7 +88,10 @@ const Path = {
       imageUrl: r.image_url,
       duration: r.duration,
       level: r.level,
-      skills: typeof r.skills === "string" ? JSON.parse(r.skills || "[]") : r.skills || [],
+      skills:
+        typeof r.skills === "string"
+          ? JSON.parse(r.skills || "[]")
+          : r.skills || [],
       outcomes: r.outcomes || "",
       steps: r.steps || "",
       categoryId: r.category_id,

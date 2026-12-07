@@ -1,6 +1,6 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const API_ORIGIN = BASE_URL.replace(/\/api\/?$/, "");
-const TOKEN_KEY = "elearn.token";
+const TOKEN_KEY = "learntechly.token";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (t: string) => localStorage.setItem(TOKEN_KEY, t);

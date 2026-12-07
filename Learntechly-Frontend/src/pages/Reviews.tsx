@@ -41,9 +41,9 @@ export default function Reviews() {
     const review: Review = {
       id: `local-${Date.now()}`,
       name: name.trim(),
-      role: role.trim() || "Elearn Hub learner",
+      role: role.trim() || "Learntechly learner",
       avatar: learner.avatar,
-      course: course?.title ?? "Elearn Hub course",
+      course: course?.title ?? "Learntechly course",
       courseSlug,
       rating,
       date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
@@ -319,7 +319,7 @@ export default function Reviews() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center text-[0.62rem] text-muted">Based on the Elearn Hub 2025 learner outcomes survey (n = 4,812). Outcomes vary by learner effort.</p>
+          <p className="mt-4 text-center text-[0.62rem] text-muted">Based on the Learntechly 2025 learner outcomes survey (n = 4,812). Outcomes vary by learner effort.</p>
         </div>
       </section>
     </>

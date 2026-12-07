@@ -5,9 +5,13 @@ const categoryService = require("../services/category.service");
 const listCategories = asyncHandler(async (req, res) => {
   const includeInactive =
     req.query.includeInactive === "true" ||
-    (req.user && req.user.role === "admin" && req.query.includeInactive !== "false");
+    (req.user &&
+      req.user.role === "admin" &&
+      req.query.includeInactive !== "false");
   const categories = await categoryService.listCategories({ includeInactive });
-  res.status(200).json(new ApiResponse(200, { categories }, "Categories fetched"));
+  res
+    .status(200)
+    .json(new ApiResponse(200, { categories }, "Categories fetched"));
 });
 
 const createCategory = asyncHandler(async (req, res) => {
@@ -16,7 +20,10 @@ const createCategory = asyncHandler(async (req, res) => {
 });
 
 const updateCategory = asyncHandler(async (req, res) => {
-  const category = await categoryService.updateCategory(Number(req.params.id), req.body);
+  const category = await categoryService.updateCategory(
+    Number(req.params.id),
+    req.body,
+  );
   res.status(200).json(new ApiResponse(200, { category }, "Category updated"));
 });
 
@@ -25,4 +32,9 @@ const deleteCategory = asyncHandler(async (req, res) => {
   res.status(200).json(new ApiResponse(200, {}, "Category deleted"));
 });
 
-module.exports = { listCategories, createCategory, updateCategory, deleteCategory };
+module.exports = {
+  listCategories,
+  createCategory,
+  updateCategory,
+  deleteCategory,
+};

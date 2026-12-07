@@ -19,8 +19,10 @@ exports.getOne = asyncHandler(async (req, res) => {
 });
 
 exports.create = asyncHandler(async (req, res) => {
-  const { items, subtotal, discount, total, paymentMethod, paymentRef } = req.body;
-  if (!Array.isArray(items) || items.length === 0) throw new ApiError(400, "items required");
+  const { items, subtotal, discount, total, paymentMethod, paymentRef } =
+    req.body;
+  if (!Array.isArray(items) || items.length === 0)
+    throw new ApiError(400, "items required");
   const order = await Order.create({
     userId: req.user.id,
     items,

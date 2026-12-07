@@ -20,7 +20,10 @@ const pathService = {
     const skills = Array.isArray(body.skills)
       ? body.skills
       : typeof body.skills === "string"
-        ? body.skills.split(",").map((s) => s.trim()).filter(Boolean)
+        ? body.skills
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
         : [];
     return Path.create({ ...body, skills });
   },

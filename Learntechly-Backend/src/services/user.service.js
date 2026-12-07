@@ -33,7 +33,7 @@ async function listUsers({ page = 1, limit = 20, search = "", role }) {
 
   const [countRows] = await pool.execute(
     `SELECT COUNT(*) AS total FROM users ${whereSql}`,
-    params
+    params,
   );
 
   const [rows] = await pool.execute(
@@ -41,7 +41,7 @@ async function listUsers({ page = 1, limit = 20, search = "", role }) {
      FROM users ${whereSql}
      ORDER BY created_at DESC
      LIMIT ? OFFSET ?`,
-    [...params, Number(limit), Number(offset)]
+    [...params, Number(limit), Number(offset)],
   );
 
   return {
@@ -55,13 +55,13 @@ async function listUsers({ page = 1, limit = 20, search = "", role }) {
 async function setActive(userId, isActive) {
   const [result] = await pool.execute(
     "UPDATE users SET is_active = ? WHERE id = ?",
-    [isActive ? 1 : 0, userId]
+    [isActive ? 1 : 0, userId],
   );
   if (!result.affectedRows) throw new ApiError(404, "User not found");
 
   const [rows] = await pool.execute(
     "SELECT id, name, email, phone, role, avatar, is_verified, is_active, last_login_at, created_at FROM users WHERE id = ?",
-    [userId]
+    [userId],
   );
   return publicUser(rows[0]);
 }

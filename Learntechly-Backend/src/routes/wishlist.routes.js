@@ -1,6 +1,9 @@
 const express = require("express");
 const auth = require("../middlewares/auth.middleware");
-const { listWishlist, toggleWishlist } = require("../controllers/wishlist.controller");
+const {
+  listWishlist,
+  toggleWishlist,
+} = require("../controllers/wishlist.controller");
 
 const router = express.Router();
 router.use(auth);

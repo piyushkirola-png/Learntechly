@@ -17,7 +17,7 @@ const auth = asyncHandler(async (req, res, next) => {
 
   const [rows] = await pool.execute(
     "SELECT id, name, email, phone, role, avatar, is_verified, is_active FROM users WHERE id = ? LIMIT 1",
-    [decoded.id]
+    [decoded.id],
   );
   const user = rows[0];
   if (!user) throw new ApiError(401, "User no longer exists");

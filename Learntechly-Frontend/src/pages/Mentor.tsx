@@ -12,7 +12,7 @@ const initialMessages: Msg[] = [
     id: 1,
     role: "assistant",
     paras: [
-      "Hi Aditi — I'm Nova, your career mentor. I know the Elearn Hub curriculum, the projects our learners build and what hiring managers ask for.",
+      "Hi Aditi — I'm Nova, your career mentor. I know the Learntechly curriculum, the projects our learners build and what hiring managers ask for.",
       "Tell me where you are now, where you want to be, and how many hours a week you can realistically commit. I'll map the shortest credible route.",
     ],
     courseSlugs: ["complete-devops-engineer-bootcamp", "ui-ux-design-portfolio"],
@@ -50,7 +50,7 @@ export default function Mentor() {
             role: "assistant",
             paras: [
               "Good question. To give you a useful answer rather than generic advice, I need three things: your current role or background, the role you want in 6–12 months, and your realistic study hours each week.",
-              "If you tell me those, I'll build a week-by-week roadmap and pull the exact Elearn Hub courses you need — nothing more. You can also pick a starter below.",
+              "If you tell me those, I'll build a week-by-week roadmap and pull the exact Learntechly courses you need — nothing more. You can also pick a starter below.",
             ],
             courseSlugs: ["complete-devops-engineer-bootcamp", "data-science-machine-learning-python"],
           };

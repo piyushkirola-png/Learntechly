@@ -15,13 +15,16 @@ app.use(
   cors({
     origin: env.FRONTEND_URL,
     credentials: true,
-  })
+  }),
 );
 app.use(express.json({ limit: "1mb" }));
 app.use(morgan("dev"));
 
 // Serve uploaded images
-app.use("/uploads", express.static(path.resolve(__dirname, "../", env.UPLOAD_DIR)));
+app.use(
+  "/uploads",
+  express.static(path.resolve(__dirname, "../", env.UPLOAD_DIR)),
+);
 
 app.get("/health", (req, res) => res.json({ ok: true }));
 app.use("/api", routes);

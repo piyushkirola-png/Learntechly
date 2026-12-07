@@ -8,18 +8,21 @@ async function listCart(userId) {
      JOIN courses c ON c.id = ci.course_id
      WHERE ci.user_id = ?
      ORDER BY ci.created_at DESC`,
-    [userId]
+    [userId],
   );
   return rows.map((r) => ({ ...r, price: Number(r.price) }));
 }
 
 async function addToCart(userId, courseId) {
-  const [course] = await pool.execute("SELECT id FROM courses WHERE id = ? LIMIT 1", [courseId]);
+  const [course] = await pool.execute(
+    "SELECT id FROM courses WHERE id = ? LIMIT 1",
+    [courseId],
+  );
   if (!course[0]) throw new ApiError(404, "Course not found");
 
   await pool.execute(
     "INSERT IGNORE INTO cart_items (user_id, course_id) VALUES (?, ?)",
-    [userId, courseId]
+    [userId, courseId],
   );
   return listCart(userId);
 }
@@ -27,7 +30,7 @@ async function addToCart(userId, courseId) {
 async function removeFromCart(userId, courseId) {
   await pool.execute(
     "DELETE FROM cart_items WHERE user_id = ? AND course_id = ?",
-    [userId, courseId]
+    [userId, courseId],
   );
   return listCart(userId);
 }

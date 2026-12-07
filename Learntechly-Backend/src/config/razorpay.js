@@ -4,7 +4,7 @@ const ApiError = require("../utils/ApiError");
 
 if (!env.RAZORPAY.KEY_ID || !env.RAZORPAY.KEY_SECRET) {
   console.warn(
-    "[razorpay] RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET is missing in .env — Razorpay payments will fail."
+    "[razorpay] RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET is missing in .env — Razorpay payments will fail.",
   );
 }
 

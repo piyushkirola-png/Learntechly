@@ -146,7 +146,7 @@ export default function Counselling() {
         key: created.payment.razorpayKey,
         amount: Math.round(created.payment.amount * 100),
         currency: "INR",
-        name: "ElearnHub Counselling",
+        name: "Learntechly Counselling",
         description: `${selectedPlan.durationMinutes} min counselling (pre-payment)`,
         order_id: created.payment.razorpayOrderId,
         prefill: created.payment.prefill,

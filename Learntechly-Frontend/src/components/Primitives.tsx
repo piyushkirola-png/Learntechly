@@ -12,10 +12,10 @@ export function Logo({ light, compact }: { light?: boolean; compact?: boolean })
     <span className={cn("flex items-center gap-2 font-display font-bold tracking-tight", light ? "text-white" : "text-ink")}>
       <img 
         src={logoImg} 
-        alt="Elearn Hub" 
+        alt="Learntechly" 
         className="h-22 w-auto object-contain" 
       />
-      {!compact && <span className="text-[1.05rem]">Elearn Hub</span>}
+      {!compact && <span className="text-[1.05rem]">Learntechly</span>}
     </span>
   );
 }

@@ -141,7 +141,7 @@ function Hero() {
           <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-cream-deep shadow-[0_40px_80px_-45px_rgba(26,18,37,0.7)]">
             <img
               src="https://images.pexels.com/photos/6392976/pexels-photo-6392976.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=900"
-              alt="A learner working through an Elearn Hub course on her laptop"
+              alt="A learner working through a Learntechly course on her laptop"
               className="h-[420px] w-full object-cover object-center sm:h-[480px] lg:h-[520px]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/0 to-transparent" />

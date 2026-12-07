@@ -12,7 +12,7 @@ const docs: Record<string, Doc> = {
     kicker: "Your data, handled with care",
     updated: "12 February 2026",
     intro:
-      "Elearn Hub Education Pvt. Ltd. (\"Elearn Hub\", \"we\", \"us\") respects your privacy. This policy explains what we collect when you use elearnhub.in, why we collect it, and the control you have.",
+      "Learntechly Education Pvt. Ltd. (\"Learntechly\", \"we\", \"us\") respects your privacy. This policy explains what we collect when you use Learntechly.in, why we collect it, and the control you have.",
     sections: [
       {
         id: "collect",
@@ -43,7 +43,7 @@ const docs: Record<string, Doc> = {
         heading: "3. AI mentoring and your data",
         paras: [
           "Conversations with Nova, our AI mentor, are processed to generate guidance. We do not sell these conversations. Where we review sampled conversations for quality, they are de-identified and handled by authorised curriculum staff under confidentiality obligations.",
-          "You can request export or deletion of mentor conversation history at any time from your account settings or by writing to privacy@elearnhub.in.",
+          "You can request export or deletion of mentor conversation history at any time from your account settings or by writing to privacy@Learntechly.in.",
         ],
       },
       {
@@ -66,7 +66,7 @@ const docs: Record<string, Doc> = {
         heading: "6. Your rights and choices",
         paras: ["Subject to applicable law, you can access, correct, export or delete your personal data and withdraw consent for marketing."],
         bullets: [
-          "Write to privacy@elearnhub.in from your registered email for any request.",
+          "Write to privacy@Learntechly.in from your registered email for any request.",
           "Unsubscribe from marketing emails using the link in every email; transactional emails continue.",
           "Close your account from the dashboard. Course records are retained as required for tax and certificate verification, then deleted or anonymised.",
         ],
@@ -82,7 +82,7 @@ const docs: Record<string, Doc> = {
         id: "contact",
         heading: "8. Contact",
         paras: [
-          "Data protection queries: privacy@elearnhub.in. Postal address: 4th Floor, 12th Main, Indiranagar, Bengaluru 560038, India. If you are in the EU, you may also raise a concern with your local supervisory authority.",
+          "Data protection queries: privacy@Learntechly.in. Postal address: 4th Floor, 12th Main, Indiranagar, Bengaluru 560038, India. If you are in the EU, you may also raise a concern with your local supervisory authority.",
         ],
       },
     ],
@@ -92,7 +92,7 @@ const docs: Record<string, Doc> = {
     kicker: "The agreement between us",
     updated: "12 February 2026",
     intro:
-      "These terms govern your use of Elearn Hub. By creating an account or purchasing a course, you agree to them. If you do not agree, please do not use the platform.",
+      "These terms govern your use of Learntechly. By creating an account or purchasing a course, you agree to them. If you do not agree, please do not use the platform.",
     sections: [
       {
         id: "accounts",
@@ -133,7 +133,7 @@ const docs: Record<string, Doc> = {
         id: "ip",
         heading: "5. Intellectual property",
         paras: [
-          "Course materials, assessments and platform design are owned by Elearn Hub or its licensors and are protected by law. You receive a personal learning licence only. Projects you create remain yours; you grant us permission to reference anonymised outcomes for quality reporting.",
+          "Course materials, assessments and platform design are owned by Learntechly or its licensors and are protected by law. You receive a personal learning licence only. Projects you create remain yours; you grant us permission to reference anonymised outcomes for quality reporting.",
         ],
       },
       {
@@ -160,7 +160,7 @@ const docs: Record<string, Doc> = {
       {
         id: "contact",
         heading: "9. Questions",
-        paras: ["Write to hello@elearnhub.in. We try to resolve concerns first — most issues never need to become a dispute."],
+        paras: ["Write to hello@Learntechly.in. We try to resolve concerns first — most issues never need to become a dispute."],
       },
     ],
   },
@@ -193,7 +193,7 @@ const docs: Record<string, Doc> = {
         id: "how",
         heading: "3. How to request a refund",
         paras: [
-          "Email refund@elearnhub.in from your registered email with your order ID, or submit the request via the contact page selecting 'Access or refund'. We reply within 2 working days and do not require you to justify your decision.",
+          "Email refund@Learntechly.in from your registered email with your order ID, or submit the request via the contact page selecting 'Access or refund'. We reply within 2 working days and do not require you to justify your decision.",
           "Approved refunds are issued to the original payment method within 5–7 working days for cards and UPI, and up to 10 working days for net banking. GST invoices are reversed by credit note.",
         ],
       },
@@ -221,7 +221,7 @@ const docs: Record<string, Doc> = {
       {
         id: "contact",
         heading: "7. Need a human?",
-        paras: ["Call +91 80 4718 2200 (Mon–Sat, 9am–7pm IST) or email refund@elearnhub.in. Reference this policy and your order ID."],
+        paras: ["Call +91 80 4718 2200 (Mon–Sat, 9am–7pm IST) or email refund@Learntechly.in. Reference this policy and your order ID."],
       },
     ],
   },
@@ -230,7 +230,7 @@ const docs: Record<string, Doc> = {
     kicker: "From payment to first lesson",
     updated: "12 February 2026",
     intro:
-      "All Elearn Hub products are digital. This page explains exactly when and how access is delivered, what is included, and how to fix the most common access issues quickly.",
+      "All Learntechly products are digital. This page explains exactly when and how access is delivered, what is included, and how to fix the most common access issues quickly.",
     sections: [
       {
         id: "delivery",
@@ -256,7 +256,7 @@ const docs: Record<string, Doc> = {
         id: "issues",
         heading: "3. If you cannot access your course",
         paras: [
-          "First check that you are signed in with the email used at purchase, then refresh your dashboard. If access still does not appear within 15 minutes, email access@elearnhub.in with your order ID — we can usually resolve it within 4 working hours.",
+          "First check that you are signed in with the email used at purchase, then refresh your dashboard. If access still does not appear within 15 minutes, email access@Learntechly.in with your order ID — we can usually resolve it within 4 working hours.",
           "Payments sometimes remain pending at the bank. In that case, access is granted once the payment is confirmed; nothing is lost if you send us the reference.",
         ],
       },
@@ -271,14 +271,14 @@ const docs: Record<string, Doc> = {
         id: "certificates",
         heading: "5. Certificates",
         paras: [
-          "Certificates are available as a verifiable PDF and a shareable credential link. Employers can confirm the learner name, course, completion date and skills summary at elearnhub.in/verify using the credential ID.",
+          "Certificates are available as a verifiable PDF and a shareable credential link. Employers can confirm the learner name, course, completion date and skills summary at Learntechly.in/verify using the credential ID.",
         ],
       },
       {
         id: "contact",
         heading: "6. Learning support",
         paras: [
-          "Academic questions: post in the course discussion or ask Nova. Billing or access: hello@elearnhub.in. Teams: teams@elearnhub.in. Support hours are Monday to Saturday, 9am–7pm IST.",
+          "Academic questions: post in the course discussion or ask Nova. Billing or access: hello@Learntechly.in. Teams: teams@Learntechly.in. Support hours are Monday to Saturday, 9am–7pm IST.",
         ],
       },
     ],
@@ -292,7 +292,7 @@ export default function Legal({ doc: docKey }: { doc: string }) {
   const doc = docs[docKey] ?? docs.terms;
 
   useEffect(() => {
-    document.title = `${doc.title} · Elearn Hub`;
+    document.title = `${doc.title} · Learntechly`;
   }, [doc.title]);
 
   return (
@@ -307,7 +307,7 @@ export default function Legal({ doc: docKey }: { doc: string }) {
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[0.68rem] text-muted">
               <span className="flex items-center gap-1.5"><Icon name="calendar" size={12} /> Updated {doc.updated}</span>
               <span className="flex items-center gap-1.5"><Icon name="clock" size={12} /> ~4 minute read</span>
-              <span className="flex items-center gap-1.5"><Icon name="globe" size={12} /> Applies to elearnhub.in</span>
+              <span className="flex items-center gap-1.5"><Icon name="globe" size={12} /> Applies to Learntechly.in</span>
             </div>
           </div>
           <div className="hidden gap-2 justify-self-end rounded-2xl border border-line bg-paper p-3 lg:grid">
@@ -347,7 +347,7 @@ export default function Legal({ doc: docKey }: { doc: string }) {
               </nav>
               <div className="mt-3 rounded-lg bg-lime/30 p-3">
                 <p className="text-[0.7rem] font-semibold">Still unclear?</p>
-                <p className="mt-1 text-[0.64rem] leading-relaxed text-ink-soft">Write to hello@elearnhub.in and a human will explain how the policy applies to you.</p>
+                <p className="mt-1 text-[0.64rem] leading-relaxed text-ink-soft">Write to hello@Learntechly.in and a human will explain how the policy applies to you.</p>
                 <button type="button" onClick={() => navigate("contact")} className="mt-2 text-[0.66rem] font-semibold text-ink hover:underline">Contact the team →</button>
               </div>
             </div>
@@ -375,7 +375,7 @@ export default function Legal({ doc: docKey }: { doc: string }) {
               <button type="button" onClick={() => navigate("contact")} className="btn btn-sm btn-primary shrink-0">Talk to us</button>
             </div>
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-line-soft pt-4">
-              <p className="text-[0.64rem] text-muted">Elearn Hub Education Pvt. Ltd. · Bengaluru, India</p>
+              <p className="text-[0.64rem] text-muted">Learntechly Education Pvt. Ltd. · Bengaluru, India</p>
               <div className="flex gap-2">
                 {docOrder.filter((d) => d !== docKey).slice(0, 2).map((key) => (
                   <a key={key} href={`#/legal/${key}`} className="text-[0.66rem] font-medium text-ink underline-offset-2 hover:underline">{docs[key].title}</a>

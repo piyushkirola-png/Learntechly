@@ -171,7 +171,7 @@ export default function Header() {
       <div className="sticky top-0 z-40">
         <div className="border-b border-line bg-paper/95 backdrop-blur-md">
           <div className="wrap flex h-[66px] items-center gap-4">
-            <a href="/home" aria-label="Elearn Hub home" className="shrink-0 transition-opacity hover:opacity-80">
+            <a href="/home" aria-label="Learntechly home" className="shrink-0 transition-opacity hover:opacity-80">
               <Logo compact />
             </a>
 

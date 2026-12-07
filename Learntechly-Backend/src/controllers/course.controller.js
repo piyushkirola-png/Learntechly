@@ -24,7 +24,10 @@ const createCourse = asyncHandler(async (req, res) => {
 });
 
 const updateCourse = asyncHandler(async (req, res) => {
-  const course = await courseService.updateCourse(Number(req.params.id), req.body);
+  const course = await courseService.updateCourse(
+    Number(req.params.id),
+    req.body,
+  );
   res.status(200).json(new ApiResponse(200, { course }, "Course updated"));
 });
 
@@ -33,4 +36,10 @@ const deleteCourse = asyncHandler(async (req, res) => {
   res.status(200).json(new ApiResponse(200, {}, "Course deleted"));
 });
 
-module.exports = { listCourses, getCourse, createCourse, updateCourse, deleteCourse };
+module.exports = {
+  listCourses,
+  getCourse,
+  createCourse,
+  updateCourse,
+  deleteCourse,
+};

@@ -27,7 +27,9 @@ async function createOrder({ amountInPaise, receipt, notes = {} }) {
     return order;
   } catch (err) {
     const message =
-      err?.error?.description || err?.message || "Failed to create Razorpay order";
+      err?.error?.description ||
+      err?.message ||
+      "Failed to create Razorpay order";
     throw new ApiError(502, `Razorpay: ${message}`);
   }
 }
@@ -40,8 +42,13 @@ async function createOrder({ amountInPaise, receipt, notes = {} }) {
  * @param {string} params.razorpaySignature
  * @returns {boolean}
  */
-function verifySignature({ razorpayOrderId, razorpayPaymentId, razorpaySignature }) {
-  if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) return false;
+function verifySignature({
+  razorpayOrderId,
+  razorpayPaymentId,
+  razorpaySignature,
+}) {
+  if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature)
+    return false;
   if (!env.RAZORPAY.KEY_SECRET) return false;
 
   const expected = crypto

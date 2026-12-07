@@ -480,22 +480,22 @@ input[type="range"].range::-webkit-slider-thumb {
 .link-underline:hover {
   background-size: 100% 1px;
 }
-.prose-elearn p {
+.prose-learntechly p {
   margin-bottom: 1rem;
   color: var(--color-ink-soft);
   line-height: 1.75;
   font-size: 0.925rem;
 }
-.prose-elearn h3 {
+.prose-learntechly h3 {
   font-size: 1.15rem;
   margin: 1.75rem 0 0.6rem;
 }
-.prose-elearn ul {
+.prose-learntechly ul {
   list-style: disc;
   padding-left: 1.25rem;
   margin-bottom: 1rem;
 }
-.prose-elearn li {
+.prose-learntechly li {
   margin-bottom: 0.4rem;
   color: var(--color-ink-soft);
   font-size: 0.925rem;

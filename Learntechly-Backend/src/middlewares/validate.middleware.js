@@ -7,7 +7,7 @@ const validate = (schema) => (req, res, next) => {
   });
   if (error) {
     return next(
-      new ApiError(400, error.details.map((d) => d.message).join(", "))
+      new ApiError(400, error.details.map((d) => d.message).join(", ")),
     );
   }
   req.body = value;
