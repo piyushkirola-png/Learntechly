@@ -9,10 +9,22 @@ import {
 } from "@/lib/api";
 
 const TIME_SLOTS = [
-  "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
-  "12:00 PM", "12:30 PM", "01:00 PM", "01:30 PM",
-  "02:00 PM", "02:30 PM", "03:00 PM", "03:30 PM",
-  "04:00 PM", "04:30 PM", "05:00 PM", "05:30 PM",
+  "10:00 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "11:30 AM",
+  "12:00 PM",
+  "12:30 PM",
+  "01:00 PM",
+  "01:30 PM",
+  "02:00 PM",
+  "02:30 PM",
+  "03:00 PM",
+  "03:30 PM",
+  "04:00 PM",
+  "04:30 PM",
+  "05:00 PM",
+  "05:30 PM",
   "06:00 PM",
 ];
 
@@ -40,7 +52,7 @@ export default function Counselling() {
 
   const selectedPlan = useMemo(
     () => plans.find((p) => p.id === selectedPlanId) || null,
-    [plans, selectedPlanId]
+    [plans, selectedPlanId],
   );
 
   useEffect(() => {
@@ -53,7 +65,9 @@ export default function Counselling() {
         setPlans(pRes.plans);
         setQuestions(oRes.questions || []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load counselling");
+        setError(
+          err instanceof Error ? err.message : "Failed to load counselling",
+        );
       } finally {
         setLoading(false);
       }
@@ -71,7 +85,9 @@ export default function Counselling() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="text-2xl font-semibold">Counselling Sessions</h1>
-        <p className="mt-2 text-slate-600">Please sign in to book a counselling session.</p>
+        <p className="mt-2 text-slate-600">
+          Please sign in to book a counselling session.
+        </p>
         <button
           onClick={() => openAuth("user", "signin")}
           className="mt-6 rounded-xl bg-black px-6 py-3 text-white"
@@ -83,15 +99,22 @@ export default function Counselling() {
   }
 
   if (loading) {
-    return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Loading…</div>;
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-16 text-center">Loading…</div>
+    );
   }
 
   if (error || plans.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="text-2xl font-semibold">Counselling sessions</h1>
-        <p className="mt-2 text-slate-600">{error || "Counselling pricing is not configured yet."}</p>
-        <button onClick={() => navigate("home")} className="mt-6 rounded-xl border px-6 py-3">
+        <p className="mt-2 text-slate-600">
+          {error || "Counselling pricing is not configured yet."}
+        </p>
+        <button
+          onClick={() => navigate("home")}
+          className="mt-6 rounded-xl border px-6 py-3"
+        >
           Back to home
         </button>
       </div>
@@ -113,7 +136,8 @@ export default function Counselling() {
     // Duration step
     if (step === durationStep) return !!selectedPlanId;
     // Slot step
-    if (step === slotStep) return !!preferredDate && (!!preferredTime || !!customTime.trim());
+    if (step === slotStep)
+      return !!preferredDate && (!!preferredTime || !!customTime.trim());
     // Details step
     if (step === detailsStep)
       return (
@@ -199,37 +223,43 @@ export default function Counselling() {
 
       <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
         {/* DYNAMIC QUESTIONS */}
-        {step < questions.length && (() => {
-          const q = questions[step];
-          if (!q) return null;
-          return (
-            <div>
-              <h2 className="text-lg font-semibold">{q.questionText}</h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {q.options.map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: String(opt.id) }))}
-                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
-                      answers[q.id] === String(opt.id)
-                        ? "border-black bg-black text-white"
-                        : "hover:border-slate-400"
-                    }`}
-                  >
-                    {opt.imageUrl && (
-                      <img
-                        src={absoluteUploadUrl(opt.imageUrl)}
-                        alt={opt.label}
-                        className="h-8 w-8 object-contain"
-                      />
-                    )}
-                    <span>{opt.label}</span>
-                  </button>
-                ))}
+        {step < questions.length &&
+          (() => {
+            const q = questions[step];
+            if (!q) return null;
+            return (
+              <div>
+                <h2 className="text-lg font-semibold">{q.questionText}</h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {q.options.map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() =>
+                        setAnswers((prev) => ({
+                          ...prev,
+                          [q.id]: String(opt.id),
+                        }))
+                      }
+                      className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
+                        answers[q.id] === String(opt.id)
+                          ? "border-black bg-black text-white"
+                          : "hover:border-slate-400"
+                      }`}
+                    >
+                      {opt.imageUrl && (
+                        <img
+                          src={absoluteUploadUrl(opt.imageUrl)}
+                          alt={opt.label}
+                          className="h-8 w-8 object-contain"
+                        />
+                      )}
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          );
-        })()}
+            );
+          })()}
 
         {/* DURATION */}
         {step === durationStep && (
@@ -241,12 +271,20 @@ export default function Counselling() {
                   key={p.id}
                   onClick={() => setSelectedPlanId(p.id)}
                   className={`rounded-xl border p-4 text-left transition ${
-                    selectedPlanId === p.id ? "border-black ring-2 ring-black" : "hover:border-slate-400"
+                    selectedPlanId === p.id
+                      ? "border-black ring-2 ring-black"
+                      : "hover:border-slate-400"
                   }`}
                 >
-                  <div className="text-sm text-slate-500">{p.durationMinutes} minutes</div>
-                  <div className="mt-2 text-2xl font-semibold">₹{p.preAmount}</div>
-                  <div className="text-xs text-slate-500">advance (pre-pay)</div>
+                  <div className="text-sm text-slate-500">
+                    {p.durationMinutes} minutes
+                  </div>
+                  <div className="mt-2 text-2xl font-semibold">
+                    ₹{p.preAmount}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    advance (pre-pay)
+                  </div>
                   <div className="mt-2 text-sm">Total ₹{p.totalAmount}</div>
                 </button>
               ))}
@@ -279,7 +317,9 @@ export default function Counselling() {
                       setCustomTime("");
                     }}
                     className={`rounded-lg border px-3 py-1.5 text-sm ${
-                      preferredTime === t && !customTime ? "border-black bg-black text-white" : ""
+                      preferredTime === t && !customTime
+                        ? "border-black bg-black text-white"
+                        : ""
                     }`}
                   >
                     {t}
@@ -352,12 +392,15 @@ export default function Counselling() {
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl">
               ✅
             </div>
-            <h2 className="text-xl font-semibold">Thank you! Your booking is confirmed.</h2>
+            <h2 className="text-xl font-semibold">
+              Thank you! Your booking is confirmed.
+            </h2>
             <p className="mt-2 text-sm text-slate-600">
               Booking code: <b>{bookingCode}</b>
             </p>
             <p className="mt-4 text-sm text-slate-700">
-              You will receive the meeting link before 30 minutes of your session.
+              You will receive the meeting link before 30 minutes of your
+              session.
             </p>
             <button
               onClick={() => navigate("my-bookings")}
@@ -393,7 +436,9 @@ export default function Counselling() {
                 disabled={!canGoNext || submitting}
                 className="rounded-xl bg-black px-5 py-2.5 text-sm text-white disabled:opacity-40"
               >
-                {submitting ? "Processing…" : `Pay ₹${selectedPlan?.preAmount ?? 0} now`}
+                {submitting
+                  ? "Processing…"
+                  : `Pay ₹${selectedPlan?.preAmount ?? 0} now`}
               </button>
             )}
           </div>

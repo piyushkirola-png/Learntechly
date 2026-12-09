@@ -16,15 +16,28 @@ const storage = multer.diskStorage({
   },
 });
 
-const fileFilter = (req, file, cb) => {
+const imageFilter = (req, file, cb) => {
   const ok = /^image\/(jpeg|png|webp|gif|avif)$/.test(file.mimetype);
   cb(ok ? null : new ApiError(400, "Only image files are allowed"), ok);
 };
 
-const upload = multer({
+const videoFilter = (req, file, cb) => {
+  const ok = /^video\/(mp4|webm|ogg|quicktime)$/.test(file.mimetype);
+  cb(ok ? null : new ApiError(400, "Only video files are allowed"), ok);
+};
+
+const imageUpload = multer({
   storage,
-  fileFilter,
+  fileFilter: imageFilter,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
 });
 
-module.exports = upload;
+const videoUpload = multer({
+  storage,
+  fileFilter: videoFilter,
+  limits: { fileSize: 200 * 1024 * 1024 }, // 200 MB
+});
+
+module.exports = imageUpload;
+module.exports.imageUpload = imageUpload;
+module.exports.videoUpload = videoUpload;

@@ -1,17 +1,16 @@
-
 import { useEffect } from "react";
 import { ShopProvider, useShop } from "@/lib/store";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CartDrawer, Toasts } from "@/components/Overlays";
 import { AuthModal } from "@/components/Auth";
-
 import Admin from "@/pages/Admin";
 import Home from "@/pages/Home";
 import Courses from "@/pages/Courses";
 import CourseDetail from "@/pages/CourseDetail";
 import Paths from "@/pages/Paths";
 import Mentor from "@/pages/Mentor";
+import Learn from "@/pages/Learn";
 import Reviews from "@/pages/Reviews";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
@@ -20,8 +19,6 @@ import Wishlist from "@/pages/Wishlist";
 import Dashboard from "@/pages/Dashboard";
 import Legal from "@/pages/Legal";
 import Icon from "@/components/Icon";
-
-// Counselling Pages
 import Counselling from "@/pages/Counselling";
 import MyBookings from "@/pages/MyBookings";
 import AdminCounselling from "@/pages/AdminCounselling";
@@ -29,6 +26,7 @@ import AdminCounselling from "@/pages/AdminCounselling";
 const titles: Record<string, string> = {
   home: "Learntechly — Learn today's skills. Build tomorrow's career.",
   courses: "Courses · Learntechly",
+  learn: "Learning · Learntechly",
   paths: "Career tracks · Learntechly",
   mentor: "AI career mentor · Learntechly",
   reviews: "Learner reviews · Learntechly",
@@ -80,39 +78,27 @@ function Router() {
 
   const renderPage = () => {
     if (base === "" || base === "home") return <Home />;
-
     if (base === "courses") return <Courses />;
-
+    if (base.startsWith("learn/")) {
+      const id = Number(base.split("/")[1] ?? 0);
+      return <Learn courseId={id} />;
+    }
     if (base.startsWith("course/")) {
       const id = Number(base.split("/")[1] ?? 0);
       return <CourseDetail id={id} />;
     }
-
     if (base === "paths") return <Paths />;
-
     if (base === "mentor") return <Mentor />;
-
     if (base === "reviews") return <Reviews />;
-
     if (base === "about") return <About />;
-
     if (base === "contact" || base === "teams") return <Contact />;
-
     if (base === "cart") return <CartPage />;
-
     if (base === "wishlist") return <Wishlist />;
-
     if (base === "dashboard") return <Dashboard />;
-
     if (base === "admin") return <Admin />;
-
-    // Counselling Routes
     if (base === "counselling") return <Counselling />;
-
     if (base === "my-bookings") return <MyBookings />;
-
     if (base === "admin/counselling") return <AdminCounselling />;
-
     if (base.startsWith("legal/")) {
       const doc = base.split("/")[1] ?? "terms";
       return <Legal doc={doc} />;
@@ -129,7 +115,6 @@ function Router() {
       >
         Skip to content
       </a>
-
       <Header />
 
       <main id="main-content" className="flex-1">

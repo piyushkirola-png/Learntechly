@@ -1,6 +1,11 @@
 import { useState } from "react";
 import Icon from "@/components/Icon";
-import { Breadcrumbs, CourseCard, EmptyState, Reveal } from "@/components/Primitives";
+import {
+  Breadcrumbs,
+  CourseCard,
+  EmptyState,
+  Reveal,
+} from "@/components/Primitives";
 import { useShop } from "@/lib/store";
 import { formatINR } from "@/lib/data";
 import { absoluteUploadUrl, api, loadRazorpayScript } from "@/lib/api";
@@ -56,11 +61,14 @@ export default function CartPage() {
   const subtotal = cartItems.reduce((sum, it) => sum + it.price, 0);
   const total = subtotal;
 
-  const setField = (patch: Partial<typeof form>) => setForm((f) => ({ ...f, ...patch }));
+  const setField = (patch: Partial<typeof form>) =>
+    setForm((f) => ({ ...f, ...patch }));
 
   const validateForm = (): string | null => {
-    if (!form.name.trim() || form.name.trim().length < 2) return "Please enter your full name";
-    if (!form.email.includes("@") || !form.email.includes(".")) return "Please enter a valid email address";
+    if (!form.name.trim() || form.name.trim().length < 2)
+      return "Please enter your full name";
+    if (!form.email.includes("@") || !form.email.includes("."))
+      return "Please enter a valid email address";
     const digits = form.phone.replace(/\D/g, "");
     if (digits.length < 8) return "Please enter a valid phone number";
     if (!form.country) return "Please select a country";
@@ -185,9 +193,15 @@ export default function CartPage() {
                 {[
                   { label: "Order ID", value: order.orderCode },
                   { label: "Amount paid", value: formatINR(order.total) },
-                  { label: "Payment ID", value: order.paymentId.slice(0, 12) + "…" },
+                  {
+                    label: "Payment ID",
+                    value: order.paymentId.slice(0, 12) + "…",
+                  },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-xl bg-cream px-3 py-2.5">
+                  <div
+                    key={item.label}
+                    className="rounded-xl bg-cream px-3 py-2.5"
+                  >
                     <p className="text-[0.6rem] uppercase tracking-[0.1em] text-muted">
                       {item.label}
                     </p>
@@ -229,13 +243,15 @@ export default function CartPage() {
       <Breadcrumbs items={[{ label: "Your bag" }]} />
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="display text-[clamp(2rem,4vw,2.9rem)]">Your learning bag</h1>
+          <h1 className="display text-[clamp(2rem,4vw,2.9rem)]">
+            Your learning bag
+          </h1>
           <p className="mt-1 text-[0.84rem] text-muted">
             {cartLoading
               ? "Loading…"
               : cartItems.length === 0
-              ? "Nothing here yet — your next skill is one click away."
-              : `${cartItems.length} item${cartItems.length > 1 ? "s" : ""} · instant access after payment`}
+                ? "Nothing here yet — your next skill is one click away."
+                : `${cartItems.length} item${cartItems.length > 1 ? "s" : ""} · instant access after payment`}
           </p>
         </div>
         <a href="#/courses" className="btn btn-sm btn-outline">
@@ -249,13 +265,26 @@ export default function CartPage() {
             <span
               className={cn(
                 "grid h-5 w-5 place-items-center rounded-full text-[0.6rem] font-semibold",
-                i <= step ? "bg-ink text-white" : "bg-cream-deep text-muted"
+                i <= step ? "bg-ink text-white" : "bg-cream-deep text-muted",
               )}
             >
-              {i < step ? <Icon name="check" size={10} strokeWidth={3} /> : i + 1}
+              {i < step ? (
+                <Icon name="check" size={10} strokeWidth={3} />
+              ) : (
+                i + 1
+              )}
             </span>
-            <span className={cn("font-medium", i <= step ? "text-ink" : "text-muted")}>{label}</span>
-            {i < steps.length - 1 && <span className="mx-1 h-px w-8 bg-line sm:w-16" />}
+            <span
+              className={cn(
+                "font-medium",
+                i <= step ? "text-ink" : "text-muted",
+              )}
+            >
+              {label}
+            </span>
+            {i < steps.length - 1 && (
+              <span className="mx-1 h-px w-8 bg-line sm:w-16" />
+            )}
           </div>
         ))}
       </div>
@@ -287,7 +316,9 @@ export default function CartPage() {
           />
           {courses.length > 0 && (
             <div className="mt-10">
-              <h2 className="font-display text-[1.25rem] font-semibold">Popular right now</h2>
+              <h2 className="font-display text-[1.25rem] font-semibold">
+                Popular right now
+              </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {courses.slice(0, 3).map((course) => (
                   <CourseCard key={course.id} course={course} />
@@ -302,7 +333,10 @@ export default function CartPage() {
             {step === 0 ? (
               <div className="space-y-3">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="card flex flex-col gap-3 p-3.5 sm:flex-row sm:items-stretch">
+                  <div
+                    key={item.id}
+                    className="card flex flex-col gap-3 p-3.5 sm:flex-row sm:items-stretch"
+                  >
                     {item.imageUrl ? (
                       <button
                         type="button"
@@ -323,7 +357,9 @@ export default function CartPage() {
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <span className="tag bg-cream text-ink-soft">Course</span>
+                          <span className="tag bg-cream text-ink-soft">
+                            Course
+                          </span>
                           <button
                             type="button"
                             onClick={() => navigate(`course/${item.courseId}`)}
@@ -352,7 +388,9 @@ export default function CartPage() {
                             className="flex items-center gap-1 hover:text-ink"
                           >
                             <Icon name="heart" size={11} />{" "}
-                            {inWishlist(item.courseId) ? "Saved" : "Save for later"}
+                            {inWishlist(item.courseId)
+                              ? "Saved"
+                              : "Save for later"}
                           </button>
                         </div>
                         <span className="font-display text-[1rem] font-semibold">
@@ -365,24 +403,34 @@ export default function CartPage() {
 
                 <div className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-paper px-4 py-3 text-[0.68rem] text-muted">
                   <span className="flex items-center gap-1.5">
-                    <Icon name="shieldCheck" size={13} className="text-plum" /> 7-day money-back
+                    <Icon name="shieldCheck" size={13} className="text-plum" />{" "}
+                    7-day money-back
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Icon name="lock" size={13} className="text-plum" /> Secure checkout
+                    <Icon name="lock" size={13} className="text-plum" /> Secure
+                    checkout
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Icon name="receipt" size={13} className="text-plum" /> GST invoice
+                    <Icon name="receipt" size={13} className="text-plum" /> GST
+                    invoice
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Icon name="clock" size={13} className="text-plum" /> Instant access
+                    <Icon name="clock" size={13} className="text-plum" />{" "}
+                    Instant access
                   </span>
                 </div>
               </div>
             ) : (
-              <form id="checkout-form" onSubmit={placeOrder} className="space-y-4">
+              <form
+                id="checkout-form"
+                onSubmit={placeOrder}
+                className="space-y-4"
+              >
                 <div className="card p-5">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-[1.1rem] font-semibold">Your details</h2>
+                    <h2 className="font-display text-[1.1rem] font-semibold">
+                      Your details
+                    </h2>
                     <button
                       type="button"
                       onClick={() => setStep(0)}
@@ -448,47 +496,73 @@ export default function CartPage() {
                 </div>
 
                 <div className="card p-5">
-                  <h2 className="font-display text-[1.1rem] font-semibold">Payment</h2>
+                  <h2 className="font-display text-[1.1rem] font-semibold">
+                    Payment
+                  </h2>
                   <p className="mt-0.5 text-[0.68rem] text-muted">
-                    UPI, cards, net banking and wallets — processed securely by Razorpay.
+                    UPI, cards, net banking and wallets — processed securely by
+                    Razorpay.
                   </p>
                   <div className="mt-3 flex items-center gap-3 rounded-xl border border-line bg-paper p-3 text-[0.72rem] text-muted">
                     <span className="grid h-8 w-8 place-items-center rounded-lg bg-cream">
-                      <Icon name="shieldCheck" size={16} className="text-plum" />
+                      <Icon
+                        name="shieldCheck"
+                        size={16}
+                        className="text-plum"
+                      />
                     </span>
                     <span>
-                      You'll be redirected to Razorpay's secure checkout to complete the payment.
+                      You'll be redirected to Razorpay's secure checkout to
+                      complete the payment.
                     </span>
                   </div>
                 </div>
 
                 <div className="card p-5">
                   <label className="flex cursor-pointer items-start gap-2 text-[0.72rem] leading-relaxed text-muted">
-                    <input type="checkbox" required className="mt-0.5 h-3.5 w-3.5 accent-ink" />
+                    <input
+                      type="checkbox"
+                      required
+                      className="mt-0.5 h-3.5 w-3.5 accent-ink"
+                    />
                     <span>
                       I accept the{" "}
-                      <a href="#/legal/terms" className="font-medium text-ink underline underline-offset-2">
+                      <a
+                        href="#/legal/terms"
+                        className="font-medium text-ink underline underline-offset-2"
+                      >
                         Terms
                       </a>
                       ,{" "}
-                      <a href="#/legal/refund" className="font-medium text-ink underline underline-offset-2">
+                      <a
+                        href="#/legal/refund"
+                        className="font-medium text-ink underline underline-offset-2"
+                      >
                         Refund policy
                       </a>{" "}
                       and{" "}
-                      <a href="#/legal/privacy" className="font-medium text-ink underline underline-offset-2">
+                      <a
+                        href="#/legal/privacy"
+                        className="font-medium text-ink underline underline-offset-2"
+                      >
                         Privacy policy
                       </a>
                       .
                     </span>
                   </label>
-                  <button type="submit" className="btn btn-primary btn-block mt-4" disabled={paying}>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-block mt-4"
+                    disabled={paying}
+                  >
                     {paying ? (
                       <>
                         Opening Razorpay… <Icon name="loader" size={14} />
                       </>
                     ) : (
                       <>
-                        Pay {formatINR(total)} with Razorpay <Icon name="lock" size={14} />
+                        Pay {formatINR(total)} with Razorpay{" "}
+                        <Icon name="lock" size={14} />
                       </>
                     )}
                   </button>
@@ -500,18 +574,25 @@ export default function CartPage() {
           <aside className="lg:sticky lg:top-[78px] xl:top-[122px]">
             <div className="card overflow-hidden">
               <div className="flex items-center justify-between border-b border-line bg-cream/60 px-4 py-3">
-                <h2 className="font-display text-[1rem] font-semibold">Order summary</h2>
+                <h2 className="font-display text-[1rem] font-semibold">
+                  Order summary
+                </h2>
                 <span className="text-[0.64rem] text-muted">
                   {cartItems.length} item{cartItems.length !== 1 ? "s" : ""}
                 </span>
               </div>
               <div className="space-y-3 p-4">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex items-start justify-between gap-2 text-[0.74rem]">
+                  <div
+                    key={item.id}
+                    className="flex items-start justify-between gap-2 text-[0.74rem]"
+                  >
                     <span className="min-w-0 flex-1 text-ink-soft">
                       <span className="line-clamp-2">{item.title}</span>
                     </span>
-                    <span className="shrink-0 font-medium">{formatINR(item.price)}</span>
+                    <span className="shrink-0 font-medium">
+                      {formatINR(item.price)}
+                    </span>
                   </div>
                 ))}
                 <div className="hairline" />
@@ -547,7 +628,13 @@ export default function CartPage() {
                     className="btn btn-primary btn-block"
                     disabled={paying}
                   >
-                    {paying ? "Processing…" : <>Pay {formatINR(total)} <Icon name="lock" size={14} /></>}
+                    {paying ? (
+                      "Processing…"
+                    ) : (
+                      <>
+                        Pay {formatINR(total)} <Icon name="lock" size={14} />
+                      </>
+                    )}
                   </button>
                 )}
                 <button
@@ -566,8 +653,13 @@ export default function CartPage() {
       {cartItems.length > 0 && step === 0 && courses.length > 0 && (
         <section className="mt-12">
           <div className="flex items-end justify-between gap-3">
-            <h2 className="font-display text-[1.3rem] font-semibold">Learners often add these</h2>
-            <a href="#/courses" className="text-[0.7rem] font-semibold text-ink hover:underline">
+            <h2 className="font-display text-[1.3rem] font-semibold">
+              Learners often add these
+            </h2>
+            <a
+              href="#/courses"
+              className="text-[0.7rem] font-semibold text-ink hover:underline"
+            >
               View all courses
             </a>
           </div>

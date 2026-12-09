@@ -13,6 +13,7 @@ const publicCourse = (c) => ({
   discountPrice: Number(c.discount_price),
   status: c.status,
   imageUrl: c.image_url,
+  videoUrl: c.video_url,
   offerText: c.offer_text,
   courseLength: c.course_length,
   createdAt: c.created_at,
@@ -68,6 +69,7 @@ async function createCourse(body) {
     discountPrice,
     status,
     imageUrl,
+    videoUrl,
     offerText,
     courseLength,
   } = body;
@@ -86,8 +88,8 @@ async function createCourse(body) {
 
   const [result] = await pool.execute(
     `INSERT INTO courses
-      (title, short_description, description, objectives, category_id, original_price, discount_price, status, image_url, offer_text, course_length)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (title, short_description, description, objectives, category_id, original_price, discount_price, status, image_url, video_url, offer_text, course_length)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       title.trim(),
       (shortDescription || "").trim(),
@@ -98,6 +100,7 @@ async function createCourse(body) {
       Number(discountPrice) || 0,
       validStatus,
       imageUrl || null,
+      videoUrl || null,
       offerText || null,
       courseLength || null,
     ],
@@ -119,6 +122,7 @@ async function updateCourse(id, patch) {
     discountPrice: "discount_price",
     status: "status",
     imageUrl: "image_url",
+    videoUrl: "video_url",
     offerText: "offer_text",
     courseLength: "course_length",
   };

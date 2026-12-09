@@ -5,25 +5,20 @@ const env = require("../config/env");
 const pool = require("../config/db");
 const Cart = require("../services/cart.service");
 const Order = require("../models/Order");
+const CourseVideo = require("../models/CourseVideo");
+const VideoAccess = require("../models/VideoAccess");
 const { getProvider } = require("../services/payment/payment.factory");
 
-/**
- * POST /api/payments/razorpay/create
- * Body: { name, email, phone, country }
- * Reads the cart from DB, creates a pending order, then a Razorpay order.
- */
 const createRazorpayOrder = asyncHandler(async (req, res) => {
   const { name, email, phone, country } = req.body;
   const userId = req.user.id;
 
-  // 1. Read cart from DB (never trust client prices)
   const items = await Cart.listCart(userId);
   if (!items.length) throw new ApiError(400, "Your cart is empty");
 
   const subtotal = items.reduce((s, it) => s + Number(it.price), 0);
   if (subtotal <= 0) throw new ApiError(400, "Invalid cart total");
 
-  // 2. Create pending order in DB
   const order = await Order.create({
     userId,
     items: items.map((it) => ({
@@ -39,7 +34,6 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
     country: country || "India",
   });
 
-  // 3. Create Razorpay order
   const provider = getProvider("razorpay");
   const rzpOrder = await provider.createOrder({
     amountInPaise: Math.round(subtotal * 100),
@@ -53,10 +47,8 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
     },
   });
 
-  // 4. Save the Razorpay order id back on the order
   await Order.attachRazorpayOrderId(order.id, rzpOrder.id);
 
-  // 5. Return everything the frontend needs to open the modal
   return res.status(201).json(
     new ApiResponse(
       201,
@@ -75,11 +67,6 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
   );
 });
 
-/**
- * POST /api/payments/razorpay/verify
- * Body: { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature }
- * Verifies signature, then marks order paid + enrolls + clears cart atomically.
- */
 const verifyRazorpayPayment = asyncHandler(async (req, res) => {
   const {
     orderId,
@@ -89,7 +76,6 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
   } = req.body;
   const userId = req.user.id;
 
-  // 1. Load the order
   const order = await Order.findByIdForUser(orderId, userId);
   if (!order) throw new ApiError(404, "Order not found");
   if (order.status === "paid") {
@@ -113,18 +99,14 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Razorpay order mismatch");
   }
 
-  // 2. Verify signature
   const provider = getProvider("razorpay");
   const ok = provider.verifySignature({
     razorpayOrderId: razorpay_order_id,
     razorpayPaymentId: razorpay_payment_id,
     razorpaySignature: razorpay_signature,
   });
-  if (!ok) {
-    throw new ApiError(400, "Payment signature verification failed");
-  }
+  if (!ok) throw new ApiError(400, "Payment signature verification failed");
 
-  // 3. Transactional: mark paid + enroll + clear cart
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -139,7 +121,6 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
       conn,
     );
 
-    // Create enrollments for each order item (idempotent)
     const [items] = await conn.query(
       "SELECT course_id FROM order_items WHERE order_id = ?",
       [order.id],
@@ -149,9 +130,14 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
         `INSERT IGNORE INTO enrollments (user_id, course_id) VALUES (?, ?)`,
         [userId, it.course_id],
       );
+      await VideoAccess.grantFirstVideoForCourse(
+        userId,
+        it.course_id,
+        order.id,
+        conn,
+      );
     }
 
-    // Clear the cart
     await Cart.clearCart(userId, conn);
 
     await conn.commit();
@@ -176,4 +162,147 @@ const verifyRazorpayPayment = asyncHandler(async (req, res) => {
   );
 });
 
-module.exports = { createRazorpayOrder, verifyRazorpayPayment };
+const createLessonOrder = asyncHandler(async (req, res) => {
+  const { videoId } = req.body;
+  const userId = req.user.id;
+  if (!videoId) throw new ApiError(400, "videoId required");
+
+  const video = await CourseVideo.findById(Number(videoId));
+  if (!video || !video.isPublished) throw new ApiError(404, "Video not found");
+  if (!video.price || Number(video.price) <= 0)
+    throw new ApiError(400, "This lesson is not purchasable");
+  if (await VideoAccess.hasAccess(userId, video.id))
+    throw new ApiError(400, "You already have access to this lesson");
+
+  const subtotal = Number(video.price);
+
+  const order = await Order.create({
+    userId,
+    items: [
+      {
+        courseId: video.courseId,
+        videoId: video.id,
+        title: video.title,
+        price: subtotal,
+      },
+    ],
+    subtotal,
+    discount: 0,
+    total: subtotal,
+    status: "pending",
+    paymentMethod: "razorpay",
+  });
+
+  const provider = getProvider("razorpay");
+  const rzpOrder = await provider.createOrder({
+    amountInPaise: Math.round(subtotal * 100),
+    receipt: order.orderCode,
+    notes: {
+      orderId: String(order.id),
+      userId: String(userId),
+      videoId: String(video.id),
+      purpose: "lesson_purchase",
+    },
+  });
+  await Order.attachRazorpayOrderId(order.id, rzpOrder.id);
+
+  return res.status(201).json(
+    new ApiResponse(
+      201,
+      {
+        orderId: order.id,
+        orderCode: order.orderCode,
+        razorpayOrderId: rzpOrder.id,
+        amount: rzpOrder.amount,
+        currency: rzpOrder.currency,
+        key: env.RAZORPAY.KEY_ID,
+        notes: rzpOrder.notes,
+      },
+      "Lesson order created",
+    ),
+  );
+});
+
+const verifyLessonPayment = asyncHandler(async (req, res) => {
+  const {
+    orderId,
+    razorpay_order_id,
+    razorpay_payment_id,
+    razorpay_signature,
+  } = req.body;
+  const userId = req.user.id;
+
+  const order = await Order.findByIdForUser(orderId, userId);
+  if (!order) throw new ApiError(404, "Order not found");
+  if (order.status === "paid") {
+    return res
+      .status(200)
+      .json(
+        new ApiResponse(
+          200,
+          { orderId: order.id, status: "paid", alreadyPaid: true },
+          "Already paid",
+        ),
+      );
+  }
+  if (order.status !== "pending")
+    throw new ApiError(400, `Order is not payable (status: ${order.status})`);
+  if (order.razorpay_order_id && order.razorpay_order_id !== razorpay_order_id)
+    throw new ApiError(400, "Razorpay order mismatch");
+
+  const provider = getProvider("razorpay");
+  const ok = provider.verifySignature({
+    razorpayOrderId: razorpay_order_id,
+    razorpayPaymentId: razorpay_payment_id,
+    razorpaySignature: razorpay_signature,
+  });
+  if (!ok) throw new ApiError(400, "Payment signature verification failed");
+
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    await Order.markPaid(
+      {
+        orderId: order.id,
+        razorpayPaymentId: razorpay_payment_id,
+        razorpaySignature: razorpay_signature,
+        paymentMethod: "razorpay",
+      },
+      conn,
+    );
+
+    // Grant access for each video in this order
+    const [items] = await conn.query(
+      "SELECT video_id FROM order_items WHERE order_id = ? AND video_id IS NOT NULL",
+      [order.id],
+    );
+    for (const it of items) {
+      await VideoAccess.grantVideo(userId, it.video_id, order.id, conn);
+    }
+
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        { orderId: order.id, status: "paid", total: Number(order.total) },
+        "Lesson payment verified",
+      ),
+    );
+});
+
+module.exports = {
+  createRazorpayOrder,
+  verifyRazorpayPayment,
+  createLessonOrder,
+  verifyLessonPayment,
+};

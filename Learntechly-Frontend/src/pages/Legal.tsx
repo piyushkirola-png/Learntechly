@@ -3,8 +3,19 @@ import Icon from "@/components/Icon";
 import { Breadcrumbs } from "@/components/Primitives";
 import { useShop } from "@/lib/store";
 
-type Section = { id: string; heading: string; paras: string[]; bullets?: string[] };
-type Doc = { title: string; kicker: string; updated: string; intro: string; sections: Section[] };
+type Section = {
+  id: string;
+  heading: string;
+  paras: string[];
+  bullets?: string[];
+};
+type Doc = {
+  title: string;
+  kicker: string;
+  updated: string;
+  intro: string;
+  sections: Section[];
+};
 
 const docs: Record<string, Doc> = {
   privacy: {
@@ -12,12 +23,14 @@ const docs: Record<string, Doc> = {
     kicker: "Your data, handled with care",
     updated: "12 February 2026",
     intro:
-      "Learntechly Education Pvt. Ltd. (\"Learntechly\", \"we\", \"us\") respects your privacy. This policy explains what we collect when you use Learntechly.in, why we collect it, and the control you have.",
+      'Learntechly Education Pvt. Ltd. ("Learntechly", "we", "us") respects your privacy. This policy explains what we collect when you use Learntechly.in, why we collect it, and the control you have.',
     sections: [
       {
         id: "collect",
         heading: "1. Information we collect",
-        paras: ["We collect only what we need to deliver learning and support you well."],
+        paras: [
+          "We collect only what we need to deliver learning and support you well.",
+        ],
         bullets: [
           "Account details: name, email, phone number, hashed password and profile preferences.",
           "Learning data: courses enrolled, lesson progress, project submissions, quiz scores and certificates.",
@@ -29,7 +42,9 @@ const docs: Record<string, Doc> = {
       {
         id: "use",
         heading: "2. How we use your information",
-        paras: ["Your data helps us run the learning experience, not to sell attention."],
+        paras: [
+          "Your data helps us run the learning experience, not to sell attention.",
+        ],
         bullets: [
           "Provide course access, issue certificates and restore your progress across devices.",
           "Personalise recommendations and mentor guidance based on the goals you share.",
@@ -64,7 +79,9 @@ const docs: Record<string, Doc> = {
       {
         id: "rights",
         heading: "6. Your rights and choices",
-        paras: ["Subject to applicable law, you can access, correct, export or delete your personal data and withdraw consent for marketing."],
+        paras: [
+          "Subject to applicable law, you can access, correct, export or delete your personal data and withdraw consent for marketing.",
+        ],
         bullets: [
           "Write to privacy@Learntechly.in from your registered email for any request.",
           "Unsubscribe from marketing emails using the link in every email; transactional emails continue.",
@@ -121,7 +138,9 @@ const docs: Record<string, Doc> = {
       {
         id: "use",
         heading: "4. Acceptable use",
-        paras: ["We want a generous, serious learning community. You agree not to:"],
+        paras: [
+          "We want a generous, serious learning community. You agree not to:",
+        ],
         bullets: [
           "Copy, record, download (except where enabled) or redistribute course content.",
           "Share solutions to assessed projects in public forums in a way that undermines learning.",
@@ -160,7 +179,9 @@ const docs: Record<string, Doc> = {
       {
         id: "contact",
         heading: "9. Questions",
-        paras: ["Write to hello@Learntechly.in. We try to resolve concerns first — most issues never need to become a dispute."],
+        paras: [
+          "Write to hello@Learntechly.in. We try to resolve concerns first — most issues never need to become a dispute.",
+        ],
       },
     ],
   },
@@ -181,7 +202,9 @@ const docs: Record<string, Doc> = {
       {
         id: "eligibility",
         heading: "2. Eligibility",
-        paras: ["To keep refunds fair for a small, independent team, the following conditions apply:"],
+        paras: [
+          "To keep refunds fair for a small, independent team, the following conditions apply:",
+        ],
         bullets: [
           "You have completed less than 40% of the course or downloaded more than two project resource packs.",
           "No certificate has been issued for the course.",
@@ -221,7 +244,9 @@ const docs: Record<string, Doc> = {
       {
         id: "contact",
         heading: "7. Need a human?",
-        paras: ["Call +91 80 4718 2200 (Mon–Sat, 9am–7pm IST) or email refund@Learntechly.in. Reference this policy and your order ID."],
+        paras: [
+          "Call +91 80 4718 2200 (Mon–Sat, 9am–7pm IST) or email refund@Learntechly.in. Reference this policy and your order ID.",
+        ],
       },
     ],
   },
@@ -301,13 +326,26 @@ export default function Legal({ doc: docKey }: { doc: string }) {
         <Breadcrumbs items={[{ label: "Policies" }, { label: doc.title }]} />
         <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1.3fr_.7fr]">
           <div>
-            <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-coral" /> {doc.kicker}</p>
-            <h1 className="display mt-2.5 text-[clamp(2.2rem,4.5vw,3.4rem)]">{doc.title}</h1>
-            <p className="mt-3 max-w-2xl text-[0.9rem] leading-relaxed text-muted">{doc.intro}</p>
+            <p className="eyebrow">
+              <span className="h-1.5 w-1.5 rounded-full bg-coral" />{" "}
+              {doc.kicker}
+            </p>
+            <h1 className="display mt-2.5 text-[clamp(2.2rem,4.5vw,3.4rem)]">
+              {doc.title}
+            </h1>
+            <p className="mt-3 max-w-2xl text-[0.9rem] leading-relaxed text-muted">
+              {doc.intro}
+            </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[0.68rem] text-muted">
-              <span className="flex items-center gap-1.5"><Icon name="calendar" size={12} /> Updated {doc.updated}</span>
-              <span className="flex items-center gap-1.5"><Icon name="clock" size={12} /> ~4 minute read</span>
-              <span className="flex items-center gap-1.5"><Icon name="globe" size={12} /> Applies to Learntechly.in</span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="calendar" size={12} /> Updated {doc.updated}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="clock" size={12} /> ~4 minute read
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="globe" size={12} /> Applies to Learntechly.in
+              </span>
             </div>
           </div>
           <div className="hidden gap-2 justify-self-end rounded-2xl border border-line bg-paper p-3 lg:grid">
@@ -321,7 +359,10 @@ export default function Legal({ doc: docKey }: { doc: string }) {
                 <Icon name="chevronRight" size={12} />
               </a>
             ))}
-            <a href="#/contact" className="mt-1 flex items-center justify-between border-t border-line-soft px-3 pt-2.5 text-[0.72rem] font-semibold text-ink hover:underline">
+            <a
+              href="#/contact"
+              className="mt-1 flex items-center justify-between border-t border-line-soft px-3 pt-2.5 text-[0.72rem] font-semibold text-ink hover:underline"
+            >
               Need help? Contact us <Icon name="arrowRight" size={12} />
             </a>
           </div>
@@ -332,13 +373,19 @@ export default function Legal({ doc: docKey }: { doc: string }) {
         <div className="grid items-start gap-6 lg:grid-cols-[228px_1fr]">
           <aside className="hidden lg:block">
             <div className="sticky top-[78px] rounded-xl border border-line bg-paper p-3 xl:top-[122px]">
-              <p className="px-2 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-muted">On this page</p>
+              <p className="px-2 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                On this page
+              </p>
               <nav className="mt-2 space-y-0.5">
                 {doc.sections.map((section) => (
                   <button
                     key={section.id}
                     type="button"
-                    onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    onClick={() =>
+                      document
+                        .getElementById(section.id)
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }
                     className="block w-full rounded-md px-2 py-1.5 text-left text-[0.7rem] leading-snug text-ink-soft transition-colors hover:bg-cream hover:text-ink"
                   >
                     {section.heading}
@@ -347,8 +394,17 @@ export default function Legal({ doc: docKey }: { doc: string }) {
               </nav>
               <div className="mt-3 rounded-lg bg-lime/30 p-3">
                 <p className="text-[0.7rem] font-semibold">Still unclear?</p>
-                <p className="mt-1 text-[0.64rem] leading-relaxed text-ink-soft">Write to hello@Learntechly.in and a human will explain how the policy applies to you.</p>
-                <button type="button" onClick={() => navigate("contact")} className="mt-2 text-[0.66rem] font-semibold text-ink hover:underline">Contact the team →</button>
+                <p className="mt-1 text-[0.64rem] leading-relaxed text-ink-soft">
+                  Write to hello@Learntechly.in and a human will explain how the
+                  policy applies to you.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate("contact")}
+                  className="mt-2 text-[0.66rem] font-semibold text-ink hover:underline"
+                >
+                  Contact the team →
+                </button>
               </div>
             </div>
           </aside>
@@ -356,12 +412,22 @@ export default function Legal({ doc: docKey }: { doc: string }) {
           <article className="rounded-2xl border border-line bg-paper px-5 py-6 md:px-8 md:py-8">
             <div className="prose-elearn max-w-none">
               {doc.sections.map((section) => (
-                <section key={section.id} id={section.id} className="scroll-mt-[100px]">
-                  <h2 className="font-display text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">{section.heading}</h2>
-                  {section.paras.map((para) => <p key={para.slice(0, 30)}>{para}</p>)}
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="scroll-mt-[100px]"
+                >
+                  <h2 className="font-display text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">
+                    {section.heading}
+                  </h2>
+                  {section.paras.map((para) => (
+                    <p key={para.slice(0, 30)}>{para}</p>
+                  ))}
                   {section.bullets && (
                     <ul>
-                      {section.bullets.map((bullet) => <li key={bullet.slice(0, 24)}>{bullet}</li>)}
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet.slice(0, 24)}>{bullet}</li>
+                      ))}
                     </ul>
                   )}
                 </section>
@@ -369,17 +435,39 @@ export default function Legal({ doc: docKey }: { doc: string }) {
             </div>
             <div className="mt-7 flex flex-col justify-between gap-3 rounded-xl bg-cream p-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-lime"><Icon name="shieldCheck" size={15} /></span>
-                <p className="text-[0.72rem] leading-snug text-ink-soft">We wrote this in plain language on purpose. If anything is ambiguous, tell us.</p>
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-lime">
+                  <Icon name="shieldCheck" size={15} />
+                </span>
+                <p className="text-[0.72rem] leading-snug text-ink-soft">
+                  We wrote this in plain language on purpose. If anything is
+                  ambiguous, tell us.
+                </p>
               </div>
-              <button type="button" onClick={() => navigate("contact")} className="btn btn-sm btn-primary shrink-0">Talk to us</button>
+              <button
+                type="button"
+                onClick={() => navigate("contact")}
+                className="btn btn-sm btn-primary shrink-0"
+              >
+                Talk to us
+              </button>
             </div>
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-line-soft pt-4">
-              <p className="text-[0.64rem] text-muted">Learntechly Education Pvt. Ltd. · Bengaluru, India</p>
+              <p className="text-[0.64rem] text-muted">
+                Learntechly Education Pvt. Ltd. · Bengaluru, India
+              </p>
               <div className="flex gap-2">
-                {docOrder.filter((d) => d !== docKey).slice(0, 2).map((key) => (
-                  <a key={key} href={`#/legal/${key}`} className="text-[0.66rem] font-medium text-ink underline-offset-2 hover:underline">{docs[key].title}</a>
-                ))}
+                {docOrder
+                  .filter((d) => d !== docKey)
+                  .slice(0, 2)
+                  .map((key) => (
+                    <a
+                      key={key}
+                      href={`#/legal/${key}`}
+                      className="text-[0.66rem] font-medium text-ink underline-offset-2 hover:underline"
+                    >
+                      {docs[key].title}
+                    </a>
+                  ))}
               </div>
             </div>
           </article>

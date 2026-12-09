@@ -45,16 +45,13 @@ const Order = {
     order.items = items.map((i) => ({
       id: i.id,
       courseId: i.course_id,
+      videoId: i.video_id || null,
       title: i.title,
       price: Number(i.price),
     }));
     return order;
   },
 
-  /**
-   * Create a new order.
-   * Accepts an optional `conn` — when provided, the caller controls the transaction.
-   */
   async create(
     {
       userId,
@@ -100,8 +97,8 @@ const Order = {
 
     for (const item of items) {
       await runner.query(
-        `INSERT INTO order_items (order_id, course_id, title, price) VALUES (?, ?, ?, ?)`,
-        [orderId, item.courseId, item.title, item.price],
+        `INSERT INTO order_items (order_id, course_id, title, price, video_id) VALUES (?, ?, ?, ?, ?)`,
+        [orderId, item.courseId, item.title, item.price, item.videoId || null],
       );
     }
 
@@ -123,9 +120,6 @@ const Order = {
     return rows[0] || null;
   },
 
-  /**
-   * Mark order paid + return updated row. Must be called inside a transaction.
-   */
   async markPaid(
     {
       orderId,

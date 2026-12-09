@@ -9,7 +9,6 @@ async function setup() {
 
   console.log("📄 Reading schema.sql ...");
 
-  // Connect WITHOUT database first (database may not exist yet)
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,

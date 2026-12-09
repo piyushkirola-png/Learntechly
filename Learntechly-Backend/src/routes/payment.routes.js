@@ -4,6 +4,8 @@ const validate = require("../middlewares/validate.middleware");
 const {
   createRazorpayOrder,
   verifyRazorpayPayment,
+  createLessonOrder,
+  verifyLessonPayment,
 } = require("../controllers/payment.controller");
 const {
   createOrderSchema,
@@ -24,5 +26,8 @@ router.post(
   validate(verifyPaymentSchema),
   verifyRazorpayPayment,
 );
+
+router.post("/razorpay/create-lesson", createLessonOrder);
+router.post("/razorpay/verify-lesson", verifyLessonPayment);
 
 module.exports = router;

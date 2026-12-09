@@ -49,6 +49,7 @@ CREATE TABLE
     `discount_price` DECIMAL(10, 2) NOT NULL DEFAULT 0,
     `status` ENUM ('draft', 'live', 'paused') NOT NULL DEFAULT 'draft',
     `image_url` VARCHAR(500) DEFAULT NULL,
+    `video_url` VARCHAR(500) DEFAULT NULL,
     `offer_text` VARCHAR(255) DEFAULT NULL,
     `course_length` VARCHAR(80) DEFAULT NULL,
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -171,14 +172,17 @@ CREATE TABLE
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `order_id` INT UNSIGNED NOT NULL,
     `course_id` INT UNSIGNED NOT NULL,
+    `video_id` INT UNSIGNED DEFAULT NULL,
     `title` VARCHAR(200) NOT NULL,
     `price` DECIMAL(10, 2) NOT NULL,
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_order_items_order` (`order_id`),
     KEY `idx_order_items_course` (`course_id`),
+    KEY `idx_order_items_video` (`video_id`),
     CONSTRAINT `fk_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `fk_items_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE RESTRICT
+    CONSTRAINT `fk_items_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_items_video` FOREIGN KEY (`video_id`) REFERENCES `course_videos` (`id`) ON DELETE SET NULL
   ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE
@@ -248,4 +252,53 @@ CREATE TABLE
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (booking_id) REFERENCES counselling_bookings (id),
     INDEX idx_booking (booking_id)
+  );
+
+CREATE TABLE
+  IF NOT EXISTS `counselling_options` (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    question_id INT NOT NULL,
+    label VARCHAR(255) NOT NULL,
+    image_url VARCHAR(500) DEFAULT NULL,
+    sort_order INT DEFAULT 0,
+    is_active TINYINT DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_counselling_options_question FOREIGN KEY (question_id) REFERENCES counselling_questions (id) ON DELETE CASCADE
+  );
+
+CREATE TABLE
+  IF NOT EXISTS `course_videos` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `course_id` INT UNSIGNED NOT NULL,
+    `title` VARCHAR(200) NOT NULL,
+    `cloudinary_public_id` VARCHAR(255) NOT NULL,
+    `price` DECIMAL(10, 2) NOT NULL DEFAULT 0,
+    `duration_seconds` INT DEFAULT NULL,
+    `sort_order` INT NOT NULL DEFAULT 0,
+    `is_published` TINYINT (1) NOT NULL DEFAULT 1,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_cv_course` (`course_id`),
+    CONSTRAINT `fk_cv_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE CASCADE
+  );
+
+CREATE TABLE
+  IF NOT EXISTS `video_access` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `video_id` INT UNSIGNED NOT NULL,
+    `source_order_id` INT UNSIGNED DEFAULT NULL,
+    `granted_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `revoked_at` DATETIME DEFAULT NULL,
+    `last_position_seconds` INT NOT NULL DEFAULT 0,
+    `completed_at` DATETIME DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_video_access_user_video` (`user_id`, `video_id`),
+    KEY `idx_va_user` (`user_id`),
+    KEY `idx_va_video` (`video_id`),
+    CONSTRAINT `fk_va_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_va_video` FOREIGN KEY (`video_id`) REFERENCES `course_videos` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_va_order` FOREIGN KEY (`source_order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL
   );

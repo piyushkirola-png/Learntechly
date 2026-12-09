@@ -4,18 +4,14 @@ import { useShop } from "@/lib/store";
 import { absoluteUploadUrl } from "@/lib/api";
 import {
   Accordion,
-  // Avatar,
   CourseCard,
   Reveal,
   SectionHead,
-  // Stars,
 } from "@/components/Primitives";
 import {
   faqs,
-  // reviews,
   tools,
 } from "@/lib/data";
-//import { cn } from "@/utils/cn";
 
 function Hero() {
   const { navigate, setSearchTerm, categories, paths, courses } = useShop();
@@ -47,7 +43,9 @@ function Hero() {
               <span className="rounded-full bg-lime px-2 py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
                 New
               </span>
-              <span className="text-[0.7rem] font-medium text-ink-soft">Courses + career roadmaps, included</span>
+              <span className="text-[0.7rem] font-medium text-ink-soft">
+                Courses + career roadmaps, included
+              </span>
               <Icon name="arrowUpRight" size={12} className="text-muted" />
             </div>
           </Reveal>
@@ -56,9 +54,7 @@ function Hero() {
             <h1 className="display mt-5 text-[clamp(2.65rem,5.8vw,4.5rem)] text-ink">
               Learn today's skills.
               <br />
-              <span
-                className="inline bg-[linear-gradient(transparent_58%,#CDF56A_58%,#CDF56A_90%,transparent_90%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
-              >
+              <span className="inline bg-[linear-gradient(transparent_58%,#CDF56A_58%,#CDF56A_90%,transparent_90%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
                 Build tomorrow's career.
               </span>
             </h1>
@@ -66,7 +62,9 @@ function Hero() {
 
           <Reveal delay={130}>
             <p className="mt-5 max-w-[32rem] text-[0.98rem] leading-relaxed text-muted">
-              Practitioner-led courses across in-demand skills — with curated career roadmaps that map every skill to a real job role, so you always know what to learn next.
+              Practitioner-led courses across in-demand skills — with curated
+              career roadmaps that map every skill to a real job role, so you
+              always know what to learn next.
             </p>
           </Reveal>
 
@@ -98,7 +96,9 @@ function Hero() {
               >
                 <option value="">All categories</option>
                 {categories.slice(0, 6).map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
               <button type="submit" className="btn btn-primary sm:px-5">
@@ -128,13 +128,12 @@ function Hero() {
 
           <Reveal delay={270}>
             <p className="mt-7 flex items-center gap-1.5 text-[0.7rem] text-ink-soft">
-              <Icon name="shieldCheck" size={14} className="text-plum" /> Skills mapped to real job roles
+              <Icon name="shieldCheck" size={14} className="text-plum" /> Skills
+              mapped to real job roles
             </p>
           </Reveal>
-
         </div>
 
-        {/* visual */}
         {/* visual */}
         <div className="relative mx-auto w-full max-w-[480px] lg:max-w-none">
           <div className="absolute -inset-3 rotate-2 rounded-[2rem] border border-ink/10 bg-lime/50" />
@@ -154,9 +153,12 @@ function Hero() {
                 <Icon name="route" size={14} />
               </span>
               <div>
-                <p className="text-[0.62rem] font-semibold text-ink">Career paths</p>
+                <p className="text-[0.62rem] font-semibold text-ink">
+                  Career paths
+                </p>
                 <p className="flex items-center gap-1 text-[0.54rem] text-muted">
-                  <span className="h-1 w-1 rounded-full bg-emerald-500" /> {paths.length} live
+                  <span className="h-1 w-1 rounded-full bg-emerald-500" />{" "}
+                  {paths.length} live
                 </p>
               </div>
             </div>
@@ -172,20 +174,22 @@ function Hero() {
             </button>
           </div>
 
-          {/* Course count badge (top-right) */}
+          {/* Course count badge */}
           <div className="absolute -right-2 -top-4 grid h-[74px] w-[74px] -rotate-12 place-items-center rounded-full bg-lime text-center shadow-lg sm:-right-4 sm:h-[86px] sm:w-[86px]">
             <div>
-              <p className="font-display text-lg font-bold leading-none text-ink">{courses.length || "—"}</p>
-              <p className="mt-0.5 text-[0.5rem] font-bold uppercase tracking-[0.1em] text-ink/70">courses</p>
+              <p className="font-display text-lg font-bold leading-none text-ink">
+                {courses.length || "—"}
+              </p>
+              <p className="mt-0.5 text-[0.5rem] font-bold uppercase tracking-[0.1em] text-ink/70">
+                courses
+              </p>
             </div>
           </div>
         </div>
       </div>
 
       <div className="relative hidden border-t border-line/70 bg-cream-deep/40 lg:block">
-        <div className="wrap flex items-center justify-between gap-4 py-2.5 text-[0.68rem] text-muted">
-  
-        </div>
+        <div className="wrap flex items-center justify-between gap-4 py-2.5 text-[0.68rem] text-muted"></div>
       </div>
     </section>
   );
@@ -193,13 +197,25 @@ function Hero() {
 
 function ToolMarquee() {
   return (
-    <section aria-label="Tools you will master" className="marquee overflow-hidden border-y border-line bg-paper py-4">
+    <section
+      aria-label="Tools you will master"
+      className="marquee overflow-hidden border-y border-line bg-paper py-4"
+    >
       <div className="marquee-track items-center gap-0">
         {[0, 1].map((set) => (
-          <div key={set} className="flex items-center gap-7 px-7" aria-hidden={set === 1}>
+          <div
+            key={set}
+            className="flex items-center gap-7 px-7"
+            aria-hidden={set === 1}
+          >
             {tools.map((tool) => (
-              <span key={tool + set} className="flex shrink-0 items-center gap-7">
-                <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.06em] text-ink/55">{tool}</span>
+              <span
+                key={tool + set}
+                className="flex shrink-0 items-center gap-7"
+              >
+                <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.06em] text-ink/55">
+                  {tool}
+                </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-lime-deep" />
               </span>
             ))}
@@ -211,7 +227,7 @@ function ToolMarquee() {
 }
 
 function Categories() {
-  const { categories, categoriesLoading, courses } = useShop(); // Added 'courses' here
+  const { categories, categoriesLoading, courses } = useShop();
 
   return (
     <section className="section-pad relative">
@@ -219,52 +235,80 @@ function Categories() {
         <Reveal>
           <SectionHead
             eyebrow="Explore the catalogue"
-            title={<>Pick a lane. <span className="italic-accent text-plum">Go deep.</span></>}
+            title={
+              <>
+                Pick a lane.{" "}
+                <span className="italic-accent text-plum">Go deep.</span>
+              </>
+            }
             copy="Real categories from the live catalogue."
-            action={<a href="/courses" className="btn btn-outline">All categories <Icon name="arrowRight" size={15} /></a>}
+            action={
+              <a href="/courses" className="btn btn-outline">
+                All categories <Icon name="arrowRight" size={15} />
+              </a>
+            }
           />
         </Reveal>
 
         <div className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {categoriesLoading
-            ? Array.from({ length: 8 }).map((_, i) => <div key={i} className="card h-40 animate-pulse bg-cream-deep/40" />)
-            : categories.length === 0
-              ? <p className="col-span-full text-center text-muted">No categories yet — add one from the Admin console.</p>
-              : categories.map((cat, i) => {
-                // Find the first course in this category that actually has an image
-                const courseWithImage = courses.find((c) => c.categoryId === cat.id && c.imageUrl);
-                const imageUrl = courseWithImage ? absoluteUploadUrl(courseWithImage.imageUrl) : null;
+          {categoriesLoading ? (
+            Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="card h-40 animate-pulse bg-cream-deep/40"
+              />
+            ))
+          ) : categories.length === 0 ? (
+            <p className="col-span-full text-center text-muted">
+              No categories yet — add one from the Admin console.
+            </p>
+          ) : (
+            categories.map((cat, i) => {
+              const courseWithImage = courses.find(
+                (c) => c.categoryId === cat.id && c.imageUrl,
+              );
+              const imageUrl = courseWithImage
+                ? absoluteUploadUrl(courseWithImage.imageUrl)
+                : null;
 
-                return (
-                  <Reveal key={cat.id} delay={i * 45}>
-                    <a href={`/courses?category=${cat.id}`} className="group card card-hover flex h-full flex-col overflow-hidden p-0">
-                      {/* Image Section */}
-                      <div className="relative h-28 w-full bg-cream-deep overflow-hidden">
-                        {imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={cat.name}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="grid h-full w-full place-items-center bg-lime/20 text-ink/40">
-                            <Icon name="grid" size={24} />
-                          </div>
-                        )}
-                        <span className="absolute right-2 top-2 rounded-full bg-paper/90 backdrop-blur px-2 py-0.5 text-[0.6rem] font-medium text-ink shadow-sm">
-                          {cat.count} courses
-                        </span>
-                      </div>
+              return (
+                <Reveal key={cat.id} delay={i * 45}>
+                  <a
+                    href={`/courses?category=${cat.id}`}
+                    className="group card card-hover flex h-full flex-col overflow-hidden p-0"
+                  >
+                    {/* Image Section */}
+                    <div className="relative h-28 w-full bg-cream-deep overflow-hidden">
+                      {imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={cat.name}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="grid h-full w-full place-items-center bg-lime/20 text-ink/40">
+                          <Icon name="grid" size={24} />
+                        </div>
+                      )}
+                      <span className="absolute right-2 top-2 rounded-full bg-paper/90 backdrop-blur px-2 py-0.5 text-[0.6rem] font-medium text-ink shadow-sm">
+                        {cat.count} courses
+                      </span>
+                    </div>
 
-                      {/* Content Section */}
-                      <div className="flex flex-1 flex-col p-4">
-                        <h3 className="font-display text-[0.98rem] font-semibold group-hover:text-plum transition-colors">{cat.name}</h3>
-                        <p className="mt-1 line-clamp-2 text-[0.72rem] text-muted">{cat.shortHeading || cat.description}</p>
-                      </div>
-                    </a>
-                  </Reveal>
-                );
-              })}
+                    {/* Content Section */}
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="font-display text-[0.98rem] font-semibold group-hover:text-plum transition-colors">
+                        {cat.name}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-[0.72rem] text-muted">
+                        {cat.shortHeading || cat.description}
+                      </p>
+                    </div>
+                  </a>
+                </Reveal>
+              );
+            })
+          )}
         </div>
       </div>
     </section>
@@ -281,28 +325,61 @@ function Featured() {
         <Reveal>
           <SectionHead
             eyebrow="New & popular"
-            title={<>Courses that <span className="italic-accent text-plum">move careers.</span></>}
+            title={
+              <>
+                Courses that{" "}
+                <span className="italic-accent text-plum">move careers.</span>
+              </>
+            }
             copy="Live courses from the catalogue."
-            action={<a href="#/courses" className="btn btn-outline">Browse all <Icon name="arrowRight" size={15} /></a>}
+            action={
+              <a href="#/courses" className="btn btn-outline">
+                Browse all <Icon name="arrowRight" size={15} />
+              </a>
+            }
           />
         </Reveal>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {coursesLoading
-            ? Array.from({ length: 4 }).map((_, i) => <div key={i} className="card h-64 animate-pulse bg-cream-deep/30" />)
-            : filtered.length === 0
-              ? <p className="col-span-full text-center text-muted">No courses yet — add one from the Admin console.</p>
-              : filtered.map((c, i) => <Reveal key={c.id} delay={Math.min(i, 5) * 55}><CourseCard course={c} /></Reveal>)}
+          {coursesLoading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="card h-64 animate-pulse bg-cream-deep/30"
+              />
+            ))
+          ) : filtered.length === 0 ? (
+            <p className="col-span-full text-center text-muted">
+              No courses yet — add one from the Admin console.
+            </p>
+          ) : (
+            filtered.map((c, i) => (
+              <Reveal key={c.id} delay={Math.min(i, 5) * 55}>
+                <CourseCard course={c} />
+              </Reveal>
+            ))
+          )}
         </div>
 
         {filtered[0] && (
           <Reveal>
             <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-line bg-cream/60 px-5 py-4 sm:flex-row">
               <p className="flex items-center gap-2.5 text-[0.8rem] text-ink-soft">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-lime text-ink"><Icon name="sparkle" size={15} /></span>
-                <span><span className="font-semibold text-ink">Not sure which fits?</span> Try a preview.</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-lime text-ink">
+                  <Icon name="sparkle" size={15} />
+                </span>
+                <span>
+                  <span className="font-semibold text-ink">
+                    Not sure which fits?
+                  </span>{" "}
+                  Try a preview.
+                </span>
               </p>
-              <button type="button" onClick={() => navigate(`course/${filtered[0].id}`)} className="btn btn-sm btn-white">
+              <button
+                type="button"
+                onClick={() => navigate(`course/${filtered[0].id}`)}
+                className="btn btn-sm btn-white"
+              >
                 Open a course <Icon name="play" size={12} />
               </button>
             </div>
@@ -314,7 +391,7 @@ function Featured() {
 }
 
 function CareerTracks() {
-  const { paths, } = useShop(); // Get paths from store
+  const { paths } = useShop();
 
   return (
     <section className="section-pad">
@@ -322,31 +399,54 @@ function CareerTracks() {
         <Reveal>
           <SectionHead
             eyebrow="Career tracks"
-            title={<>A route, not just <span className="italic-accent text-plum">a reading list.</span></>}
+            title={
+              <>
+                A route, not just{" "}
+                <span className="italic-accent text-plum">a reading list.</span>
+              </>
+            }
             copy="Sequenced courses, projects and mentor check-ins designed around the role you want next."
-            action={<a href="#/paths" className="btn btn-outline">All career tracks <Icon name="route" size={15} /></a>}
+            action={
+              <a href="#/paths" className="btn btn-outline">
+                All career tracks <Icon name="route" size={15} />
+              </a>
+            }
           />
         </Reveal>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {paths.slice(0, 3).map((path, i) => (
             <Reveal key={path.id} delay={i * 70}>
-              <a href="#/paths" className="group card card-hover block h-full overflow-hidden p-0">
+              <a
+                href="#/paths"
+                className="group card card-hover block h-full overflow-hidden p-0"
+              >
                 <div className="relative h-40 overflow-hidden">
                   {path.imageUrl ? (
-                    <img src={absoluteUploadUrl(path.imageUrl)} alt="" className="h-full w-full object-cover" />
-                  ) : <div className="h-full bg-plum" />}
+                    <img
+                      src={absoluteUploadUrl(path.imageUrl)}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="h-full bg-plum" />
+                  )}
                   <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
                   <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
                     Career track
                   </span>
                   <div className="absolute inset-x-4 bottom-3">
-                    <h3 className="font-display text-[1.35rem] font-semibold text-white">{path.title}</h3>
-                    <p className="mt-0.5 text-[0.64rem] text-white/70">{path.duration} · {path.level}</p>
+                    <h3 className="font-display text-[1.35rem] font-semibold text-white">
+                      {path.title}
+                    </h3>
+                    <p className="mt-0.5 text-[0.64rem] text-white/70">
+                      {path.duration} · {path.level}
+                    </p>
                   </div>
                 </div>
                 <div className="p-4">
-                  <p className="line-clamp-2 text-[0.77rem] leading-relaxed text-muted">{path.description}</p>
-                  {/* ... (keep rest same) */}
+                  <p className="line-clamp-2 text-[0.77rem] leading-relaxed text-muted">
+                    {path.description}
+                  </p>
                 </div>
               </a>
             </Reveal>
@@ -371,28 +471,54 @@ function CareerPathsHighlight() {
               <span className="h-1.5 w-1.5 rounded-full bg-lime" /> Career paths
             </p>
             <h2 className="display max-w-xl text-[clamp(2.1rem,4vw,3.4rem)] text-white">
-              A route, not just <span className="italic-accent text-lime">a reading list.</span>
+              A route, not just{" "}
+              <span className="italic-accent text-lime">a reading list.</span>
             </h2>
             <p className="mt-4 max-w-lg text-[0.92rem] leading-relaxed text-white/60">
-              Curated, week-by-week paths built from real job descriptions — sequenced courses, milestone projects and the skills hiring managers actually screen for.
+              Curated, week-by-week paths built from real job descriptions —
+              sequenced courses, milestone projects and the skills hiring
+              managers actually screen for.
             </p>
           </Reveal>
 
           <Reveal delay={80}>
             <ul className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2">
               {[
-                { icon: "route", title: "Structured milestones", copy: "Week-by-week, goal-driven" },
-                { icon: "code", title: "Real projects", copy: "Portfolio-grade, not toys" },
-                { icon: "target", title: "Curated courses", copy: "Hand-picked per stage" },
-                { icon: "chart", title: "Progress tracking", copy: "See what's next in your dashboard" },
+                {
+                  icon: "route",
+                  title: "Structured milestones",
+                  copy: "Week-by-week, goal-driven",
+                },
+                {
+                  icon: "code",
+                  title: "Real projects",
+                  copy: "Portfolio-grade, not toys",
+                },
+                {
+                  icon: "target",
+                  title: "Curated courses",
+                  copy: "Hand-picked per stage",
+                },
+                {
+                  icon: "chart",
+                  title: "Progress tracking",
+                  copy: "See what's next in your dashboard",
+                },
               ].map((item) => (
-                <li key={item.title} className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                <li
+                  key={item.title}
+                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3"
+                >
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-lime/15 text-lime">
                     <Icon name={item.icon} size={14} />
                   </span>
                   <span>
-                    <span className="block text-[0.78rem] font-semibold text-white">{item.title}</span>
-                    <span className="mt-0.5 block text-[0.65rem] leading-snug text-white/45">{item.copy}</span>
+                    <span className="block text-[0.78rem] font-semibold text-white">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 block text-[0.65rem] leading-snug text-white/45">
+                      {item.copy}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -401,7 +527,11 @@ function CareerPathsHighlight() {
 
           <Reveal delay={140}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => navigate("paths")} className="btn btn-lime">
+              <button
+                type="button"
+                onClick={() => navigate("paths")}
+                className="btn btn-lime"
+              >
                 See career paths <Icon name="arrowRight" size={15} />
               </button>
               <span className="flex items-center gap-1.5 text-[0.68rem] text-white/40">
@@ -421,9 +551,12 @@ function CareerPathsHighlight() {
                     <Icon name="route" size={16} />
                   </span>
                   <div>
-                    <p className="text-[0.76rem] font-semibold text-white">Pick your track</p>
+                    <p className="text-[0.76rem] font-semibold text-white">
+                      Pick your track
+                    </p>
                     <p className="flex items-center gap-1 text-[0.58rem] text-white/45">
-                      <span className="h-1 w-1 rounded-full bg-lime" /> {paths.length} available
+                      <span className="h-1 w-1 rounded-full bg-lime" />{" "}
+                      {paths.length} available
                     </p>
                   </div>
                 </div>
@@ -440,12 +573,18 @@ function CareerPathsHighlight() {
                       <Icon name="route" size={15} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[0.78rem] font-semibold text-white">{p.title}</span>
+                      <span className="block truncate text-[0.78rem] font-semibold text-white">
+                        {p.title}
+                      </span>
                       <span className="mt-0.5 block text-[0.6rem] text-white/45">
                         {p.duration || "Self-paced"} · {p.level || "All levels"}
                       </span>
                     </span>
-                    <Icon name="arrowRight" size={14} className="shrink-0 text-white/40" />
+                    <Icon
+                      name="arrowRight"
+                      size={14}
+                      className="shrink-0 text-white/40"
+                    />
                   </button>
                 ))}
                 {paths.length === 0 && (
@@ -481,7 +620,9 @@ function CatalogueTeaser() {
                   Every skill, <span className="italic-accent">one place.</span>
                 </h2>
                 <p className="mt-2 max-w-md text-[0.85rem] leading-relaxed text-ink/65">
-                  DevOps, Data & AI, Cybersecurity, CAD, Product & UX, Web Development — practitioner-led courses with real projects and lifetime access.
+                  DevOps, Data & AI, Cybersecurity, CAD, Product & UX, Web
+                  Development — practitioner-led courses with real projects and
+                  lifetime access.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   <button
@@ -493,7 +634,9 @@ function CatalogueTeaser() {
                   </button>
                   <div className="flex items-center gap-1.5 text-[0.7rem] text-ink/60">
                     <Icon name="clock" size={13} />
-                    {coursesLoading ? "Loading…" : `${courses.length} courses live`}
+                    {coursesLoading
+                      ? "Loading…"
+                      : `${courses.length} courses live`}
                   </div>
                 </div>
               </div>
@@ -518,8 +661,14 @@ function CatalogueTeaser() {
                       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink text-lime">
                         <Icon name={t.icon} size={14} />
                       </span>
-                      <span className="text-[0.78rem] font-medium text-ink">{t.label}</span>
-                      <Icon name="arrowRight" size={13} className="ml-auto text-muted" />
+                      <span className="text-[0.78rem] font-medium text-ink">
+                        {t.label}
+                      </span>
+                      <Icon
+                        name="arrowRight"
+                        size={13}
+                        className="ml-auto text-muted"
+                      />
                     </button>
                   ))}
                 </div>
@@ -541,10 +690,12 @@ function FaqPreview() {
             <span className="h-1.5 w-1.5 rounded-full bg-coral" /> Good to know
           </p>
           <h2 className="display text-[clamp(2rem,3.5vw,2.9rem)]">
-            Questions, <span className="italic-accent text-plum">answered.</span>
+            Questions,{" "}
+            <span className="italic-accent text-plum">answered.</span>
           </h2>
           <p className="mt-3 max-w-sm text-[0.88rem] leading-relaxed text-muted">
-            Clear terms, no fine print. Here's what learners ask us most before starting.
+            Clear terms, no fine print. Here's what learners ask us most before
+            starting.
           </p>
           <div className="mt-6 rounded-2xl border border-line bg-paper p-4">
             <div className="flex items-center gap-3">
@@ -552,17 +703,27 @@ function FaqPreview() {
                 <Icon name="mail" size={18} />
               </span>
               <div>
-                <p className="text-[0.82rem] font-semibold text-ink">Have a question?</p>
-                <p className="text-[0.68rem] leading-snug text-muted">Our team replies within 4 hours, Mon–Sat.</p>
+                <p className="text-[0.82rem] font-semibold text-ink">
+                  Have a question?
+                </p>
+                <p className="text-[0.68rem] leading-snug text-muted">
+                  Our team replies within 4 hours, Mon–Sat.
+                </p>
               </div>
             </div>
             <div className="mt-3">
-              <a href="#/contact" className="btn btn-sm btn-primary w-full">Contact us</a>
+              <a href="#/contact" className="btn btn-sm btn-primary w-full">
+                Contact us
+              </a>
             </div>
           </div>
           <div className="mt-4 flex items-center gap-4 text-[0.68rem] text-muted">
-            <span className="flex items-center gap-1.5"><Icon name="phone" size={12} /> Mon–Sat, 9–7 IST</span>
-            <span className="flex items-center gap-1.5"><Icon name="mail" size={12} /> Replies in 4 hrs</span>
+            <span className="flex items-center gap-1.5">
+              <Icon name="phone" size={12} /> Mon–Sat, 9–7 IST
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Icon name="mail" size={12} /> Replies in 4 hrs
+            </span>
           </div>
         </Reveal>
         <Reveal delay={80}>
@@ -570,8 +731,13 @@ function FaqPreview() {
             <Accordion items={faqs} />
           </div>
           <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-paper/60 px-4 py-3">
-            <p className="text-[0.72rem] text-muted">Want the detailed version?</p>
-            <a href="#/legal/terms" className="flex items-center gap-1 text-[0.72rem] font-semibold text-ink hover:underline">
+            <p className="text-[0.72rem] text-muted">
+              Want the detailed version?
+            </p>
+            <a
+              href="#/legal/terms"
+              className="flex items-center gap-1 text-[0.72rem] font-semibold text-ink hover:underline"
+            >
               Read our policies <Icon name="arrowUpRight" size={12} />
             </a>
           </div>
@@ -598,20 +764,36 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-2 text-lime">Your next chapter</p>
             <h2 className="display max-w-lg text-[clamp(1.8rem,3vw,2.5rem)] text-white">
-              The market isn't waiting. <span className="italic-accent text-lime">Neither should you.</span>
+              The market isn't waiting.{" "}
+              <span className="italic-accent text-lime">
+                Neither should you.
+              </span>
             </h2>
           </div>
           <div className="flex w-full flex-col gap-4 md:w-auto md:items-end">
             <div className="flex flex-wrap gap-2">
-              <a href="#/courses" className="btn btn-lime">Explore courses <Icon name="arrowRight" size={15} /></a>
-              <a href="#/contact" className="btn btn-outline border-white/25 text-white hover:border-white hover:bg-white/10">
+              <a href="#/courses" className="btn btn-lime">
+                Explore courses <Icon name="arrowRight" size={15} />
+              </a>
+              <a
+                href="#/contact"
+                className="btn btn-outline border-white/25 text-white hover:border-white hover:bg-white/10"
+              >
                 Contact us
               </a>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {["Instant access after payment", "7-day money-back guarantee", "Certificate on completion"].map((label) => (
-                <p key={label} className="flex items-center gap-1.5 text-[0.66rem] text-white/55">
-                  <Icon name="checkCircle" size={12} className="text-lime" /> {label}
+              {[
+                "Instant access after payment",
+                "7-day money-back guarantee",
+                "Certificate on completion",
+              ].map((label) => (
+                <p
+                  key={label}
+                  className="flex items-center gap-1.5 text-[0.66rem] text-white/55"
+                >
+                  <Icon name="checkCircle" size={12} className="text-lime" />{" "}
+                  {label}
                 </p>
               ))}
             </div>

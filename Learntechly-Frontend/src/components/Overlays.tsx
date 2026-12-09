@@ -36,7 +36,12 @@ export function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Your shopping bag">
+    <div
+      className="fixed inset-0 z-50"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your shopping bag"
+    >
       <button
         type="button"
         aria-label="Close cart"
@@ -46,9 +51,13 @@ export function CartDrawer() {
       <aside className="animate-drawer absolute right-0 top-0 flex h-full w-full max-w-[420px] flex-col bg-cream shadow-2xl">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div>
-            <h2 className="font-display text-xl font-semibold text-ink">Your learning bag</h2>
+            <h2 className="font-display text-xl font-semibold text-ink">
+              Your learning bag
+            </h2>
             <p className="text-[0.7rem] text-muted">
-              {cartLoading ? "Loading…" : `${cartItems.length} ${cartItems.length === 1 ? "item" : "items"} ready when you are`}
+              {cartLoading
+                ? "Loading…"
+                : `${cartItems.length} ${cartItems.length === 1 ? "item" : "items"} ready when you are`}
             </p>
           </div>
           <button
@@ -67,9 +76,12 @@ export function CartDrawer() {
               <span className="grid h-16 w-16 place-items-center rounded-2xl bg-lime/60 text-ink">
                 <Icon name="bag" size={28} />
               </span>
-              <h3 className="mt-5 font-display text-xl font-semibold">Your bag is waiting</h3>
+              <h3 className="mt-5 font-display text-xl font-semibold">
+                Your bag is waiting
+              </h3>
               <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">
-                Add a course and it will show up here. No cart survives a browser refresh — it is saved to your account.
+                Add a course and it will show up here. No cart survives a
+                browser refresh — it is saved to your account.
               </p>
               <button
                 type="button"
@@ -87,7 +99,11 @@ export function CartDrawer() {
               {cartItems.map((item) => (
                 <li key={item.id} className="card flex gap-3 p-3">
                   {item.imageUrl ? (
-                    <img src={absoluteUploadUrl(item.imageUrl)} alt="" className="h-[68px] w-[84px] shrink-0 rounded-xl object-cover" />
+                    <img
+                      src={absoluteUploadUrl(item.imageUrl)}
+                      alt=""
+                      className="h-[68px] w-[84px] shrink-0 rounded-xl object-cover"
+                    />
                   ) : (
                     <span className="grid h-[68px] w-[84px] shrink-0 place-items-center rounded-xl bg-plum text-lime">
                       <Icon name="sparkle" size={24} />
@@ -119,7 +135,9 @@ export function CartDrawer() {
                       <span className="rounded bg-cream px-1.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-wide text-ink-soft">
                         Course
                       </span>
-                      <span className="font-display text-[0.9rem] font-semibold text-ink">{formatINR(item.price)}</span>
+                      <span className="font-display text-[0.9rem] font-semibold text-ink">
+                        {formatINR(item.price)}
+                      </span>
                     </div>
                   </div>
                 </li>
@@ -140,7 +158,9 @@ export function CartDrawer() {
                 <dd className="font-display text-lg">{formatINR(subtotal)}</dd>
               </div>
             </dl>
-            <p className="mb-3 mt-1 text-[0.62rem] text-muted">GST included · instant access · 7-day money-back</p>
+            <p className="mb-3 mt-1 text-[0.62rem] text-muted">
+              GST included · instant access · 7-day money-back
+            </p>
             <button
               type="button"
               onClick={() => {
@@ -155,7 +175,10 @@ export function CartDrawer() {
               type="button"
               onClick={() => {
                 setCartOpen(false);
-                toast("Bag saved — your items stay here until you check out", "info");
+                toast(
+                  "Bag saved — your items stay here until you check out",
+                  "info",
+                );
               }}
               className="mt-2 w-full text-center text-[0.7rem] text-muted transition-colors hover:text-ink"
             >
@@ -186,9 +209,21 @@ export function Toasts() {
               t.tone === "error" && "bg-coral/15 text-coral",
             )}
           >
-            <Icon name={t.tone === "success" ? "check" : t.tone === "info" ? "info" : "alert"} size={14} strokeWidth={2.2} />
+            <Icon
+              name={
+                t.tone === "success"
+                  ? "check"
+                  : t.tone === "info"
+                    ? "info"
+                    : "alert"
+              }
+              size={14}
+              strokeWidth={2.2}
+            />
           </span>
-          <p className="flex-1 text-[0.78rem] font-medium leading-snug text-ink">{t.message}</p>
+          <p className="flex-1 text-[0.78rem] font-medium leading-snug text-ink">
+            {t.message}
+          </p>
           <button
             type="button"
             onClick={() => dismissToast(t.id)}
